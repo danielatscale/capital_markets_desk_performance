@@ -1,0 +1,39 @@
+unique_name: Index Dimension
+object_type: dimension
+label: Index
+description: Equity index series. Each family has a price-return (headline level) and may have a total-return series; the index level is the price-return series.
+type: standard
+hierarchies:
+- unique_name: Index Hierarchy
+  label: Index
+  levels:
+  - unique_name: Index Family
+  - unique_name: Index
+    secondary_attributes:
+    - unique_name: Return Type
+      label: Return Type
+      dataset: DIM_INDEX
+      name_column: RETURN_TYPE
+      key_columns:
+      - RETURN_TYPE
+    - unique_name: Is Headline Level
+      label: Is Headline Level
+      dataset: DIM_INDEX
+      name_column: IS_HEADLINE_LEVEL
+      key_columns:
+      - IS_HEADLINE_LEVEL
+      description: True for the price-return series used as the index level.
+level_attributes:
+- unique_name: Index Family
+  label: Index Family
+  dataset: DIM_INDEX
+  name_column: INDEX_FAMILY
+  key_columns:
+  - INDEX_FAMILY
+- unique_name: Index
+  label: Index
+  dataset: DIM_INDEX
+  name_column: INDEX_NAME
+  key_columns:
+  - INDEX_ID
+  is_unique_key: true

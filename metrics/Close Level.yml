@@ -1,0 +1,14 @@
+unique_name: Close Level
+object_type: metric
+label: Close Level
+description: 'Index closing level on the last trading day in the period. Point-in-time: never sum. Slice by one index.'
+folder: Market Data
+dataset: FACT_INDEX_DAILY
+column: CLOSE_LEVEL
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - Index Daily to Date
+format: '#,##0.00'

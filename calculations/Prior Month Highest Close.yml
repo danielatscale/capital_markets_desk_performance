@@ -1,0 +1,7 @@
+unique_name: Prior Month Highest Close
+object_type: metric_calc
+label: Prior Month Highest Close
+description: 'At Day level: the highest close of the previous calendar month.'
+folder: Market Data
+expression: ([Measures].[Highest Close], [Date Dimension].[Date Hierarchy].CurrentMember.Parent.Lag(1))
+format: '#,##0.00'

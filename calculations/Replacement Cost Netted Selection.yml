@@ -1,0 +1,9 @@
+unique_name: Replacement Cost Netted Selection
+object_type: metric_calc
+label: Replacement Cost Netted Selection
+description: 'Governed RC for any subset of trades: net the selected trades'' MTM within each netting set, subtract collateral, floor at zero, then sum. Unmargined sets have no collateral. Use this, not
+  Trade Standalone RC, for filtered RC (e.g. UKBD FX forwards).'
+folder: Counterparty Risk
+expression: Sum([Netting Set Dimension].[Netting Set Hierarchy].[Netting Set].Members, IIF(IsEmpty([Measures].[Trade MTM]), 0, IIF([Measures].[Trade MTM] - [Measures].[Collateral Held] > 0, [Measures].[Trade
+  MTM] - [Measures].[Collateral Held], 0)))
+format: $#,##0

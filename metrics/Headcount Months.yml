@@ -1,0 +1,9 @@
+unique_name: Headcount Months
+object_type: metric
+label: Headcount Months
+description: Number of month-ends with headcount in the period.
+folder: PnL and Headcount
+dataset: FACT_HEADCOUNT_MONTHLY
+column: MONTH_END_DATE
+calculation_method: count distinct
+unrelated_dimensions_handling: repeat

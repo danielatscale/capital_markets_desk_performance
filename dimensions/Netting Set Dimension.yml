@@ -1,0 +1,56 @@
+unique_name: Netting Set Dimension
+object_type: dimension
+label: Netting Set
+description: 'Netting sets: client x legal entity master agreement. Unmargined = no CSA (IS_MARGINED false).'
+type: standard
+hierarchies:
+- unique_name: Netting Set Hierarchy
+  label: Netting Set
+  levels:
+  - unique_name: Netting Set
+    secondary_attributes:
+    - unique_name: Is Margined
+      label: Is Margined
+      dataset: DIM_NETTING_SET
+      name_column: IS_MARGINED
+      key_columns:
+      - IS_MARGINED
+      description: 'False = unmargined (ISDA without CSA): no collateral.'
+    - unique_name: Agreement Type
+      label: Agreement Type
+      dataset: DIM_NETTING_SET
+      name_column: AGREEMENT_TYPE
+      key_columns:
+      - AGREEMENT_TYPE
+level_attributes:
+- unique_name: Netting Set
+  label: Netting Set
+  dataset: DIM_NETTING_SET
+  name_column: NETTING_SET_CODE
+  key_columns:
+  - NETTING_SET_ID
+  is_unique_key: true
+relationships:
+- unique_name: Netting Set to Client
+  from:
+    dataset: DIM_NETTING_SET
+    join_columns:
+    - CLIENT_ID
+    hierarchy: Netting Set Hierarchy
+    level: Netting Set
+  to:
+    dimension: Client Dimension
+    level: Client
+  type: embedded
+- unique_name: Netting Set to Booking Legal Entity
+  from:
+    dataset: DIM_NETTING_SET
+    join_columns:
+    - LEGAL_ENTITY_ID
+    hierarchy: Netting Set Hierarchy
+    level: Netting Set
+  to:
+    dimension: Legal Entity Dimension
+    level: Legal Entity
+  type: embedded
+  role_play: Booking {0}

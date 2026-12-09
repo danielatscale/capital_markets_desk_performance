@@ -1,0 +1,10 @@
+unique_name: Electronic Trade Count
+object_type: metric
+label: Electronic Trade Count
+description: Trade count on electronic channels.
+folder: Client Flow
+dataset: FACT_CLIENT_FLOW_MONTHLY
+column: ELECTRONIC_TRADE_COUNT
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: '#,##0'

@@ -1,0 +1,14 @@
+unique_name: FACT_PNL_MONTHLY
+object_type: dataset
+label: FACT_PNL_MONTHLY
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: FACT_PNL_MONTHLY
+columns:
+  - name: MONTH_END_DATE
+    data_type: date
+  - name: REGION_ID
+    data_type: decimal
+  - name: BUSINESS_LINE_ID
+    data_type: decimal
+  - name: NET_REVENUE_USD
+    data_type: decimal

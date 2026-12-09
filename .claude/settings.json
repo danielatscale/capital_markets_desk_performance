@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(comodel canary:*)",
+      "Bash(comodel db:*)",
+      "Bash(comodel doctor:*)",
+      "Bash(comodel init:*)",
+      "Bash(comodel memory:*)",
+      "Bash(comodel scaffold:*)",
+      "Bash(comodel show:*)",
+      "Bash(comodel validate:*)",
+      "Bash(comodel --json canary:*)",
+      "Bash(comodel --json db:*)",
+      "Bash(comodel --json doctor:*)",
+      "Bash(comodel --json init:*)",
+      "Bash(comodel --json memory:*)",
+      "Bash(comodel --json scaffold:*)",
+      "Bash(comodel --json show:*)",
+      "Bash(comodel --json validate:*)",
+      "Bash(comodel --help)"
+    ],
+    "deny": [
+      "Bash(comodel url:*)",
+      "Bash(comodel --json url:*)",
+      "Bash(comodel canary url:*)",
+      "Bash(comodel --json canary url:*)",
+      "Bash(comodel login:*)",
+      "Bash(comodel --json login:*)",
+      "Bash(comodel logout:*)",
+      "Bash(comodel --json logout:*)"
+    ]
+  }
+}

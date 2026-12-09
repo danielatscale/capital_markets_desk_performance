@@ -1,0 +1,68 @@
+tables:
+- name: FACT_INDEX_DAILY
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  sample_rows: 100
+  declared_primary_key: [INDEX_ID, TRADE_DATE]
+  declared_foreign_keys:
+  - columns: [TRADE_DATE]
+    references:
+      table: DIM_DATE
+      columns: [DATE_ID]
+  - columns: [INDEX_ID]
+    references:
+      table: DIM_INDEX
+      columns: [INDEX_ID]
+  columns:
+  - name: INDEX_ID
+    type: NUMBER
+    distinct_count: 1
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 1
+    mean: 1.0
+    sample_values: [1]
+  - name: TRADE_DATE
+    type: DATE
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: '2019-01-02'
+    max: '2019-05-24'
+    sample_values: ['2019-01-02', '2019-01-03', '2019-01-04']
+  - name: OPEN_LEVEL
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: 3127.75
+    max: 3677.17
+    mean: 3428.7125
+    sample_values: [3127.75, 3131.11, 3186.89]
+  - name: HIGH_LEVEL
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: 3153.48
+    max: 3705.57
+    mean: 3457.2306
+    sample_values: [3153.48, 3198.14, 3210.71]
+  - name: LOW_LEVEL
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: 3117.06
+    max: 3656.08
+    mean: 3404.7334
+    sample_values: [3126.81, 3117.06, 3162.98]
+  - name: CLOSE_LEVEL
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: 3148.2
+    max: 3677.67
+    mean: 3432.7558
+    sample_values: [3148.2, 3188.78, 3193.2]

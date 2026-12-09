@@ -1,0 +1,34 @@
+tables:
+- name: DIM_BUSINESS_LINE
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  row_count: 3
+  row_count_source: sample
+  sample_rows: 3
+  declared_primary_key: [BUSINESS_LINE_ID]
+  columns:
+  - name: BUSINESS_LINE_ID
+    type: NUMBER
+    distinct_count: 3
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 3
+    mean: 2.0
+    sample_values: [1, 2, 3]
+    is_unique: true
+  - name: BUSINESS_LINE_NAME
+    type: TEXT
+    distinct_count: 3
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Equities, Fixed Income, Investment Banking]
+    is_unique: true
+  - name: BUSINESS_LINE_DESCRIPTION
+    type: TEXT
+    distinct_count: 3
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['Cash equities, ETFs, equity derivatives and prime services',
+      'Rates, credit, FX and commodities sales and trading', Advisory and capital
+        markets underwriting]
+    is_unique: true

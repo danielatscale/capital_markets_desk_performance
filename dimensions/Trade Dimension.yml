@@ -1,0 +1,37 @@
+unique_name: Trade Dimension
+object_type: dimension
+label: Trade
+description: OTC derivative trades. After 2026 year-end = Maturity Date > 2026-12-31 (Maturity Year >= 2027).
+type: standard
+hierarchies:
+- unique_name: Trade Hierarchy
+  label: Trade
+  levels:
+  - unique_name: Trade
+    secondary_attributes:
+    - unique_name: Maturity Year
+      label: Maturity Year
+      dataset: DIM_TRADE
+      name_column: MATURITY_YEAR
+      key_columns:
+      - MATURITY_YEAR
+    - unique_name: Maturity Date
+      label: Maturity Date
+      dataset: DIM_TRADE
+      name_column: MATURITY_DATE
+      key_columns:
+      - MATURITY_DATE
+    - unique_name: Currency Pair
+      label: Currency Pair
+      dataset: DIM_TRADE
+      name_column: CURRENCY_PAIR
+      key_columns:
+      - CURRENCY_PAIR
+level_attributes:
+- unique_name: Trade
+  label: Trade
+  dataset: DIM_TRADE
+  name_column: TRADE_REF
+  key_columns:
+  - TRADE_ID
+  is_unique_key: true

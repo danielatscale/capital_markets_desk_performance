@@ -1,0 +1,27 @@
+unique_name: DIM_TRADE
+object_type: dataset
+label: DIM_TRADE
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: DIM_TRADE
+columns:
+- name: TRADE_ID
+  data_type: decimal
+- name: TRADE_REF
+  data_type: string
+- name: NETTING_SET_ID
+  data_type: decimal
+- name: PRODUCT_ID
+  data_type: decimal
+- name: TRADE_DATE
+  data_type: date
+- name: MATURITY_DATE
+  data_type: date
+- name: CURRENCY_PAIR
+  data_type: string
+- name: NOTIONAL_USD
+  data_type: decimal
+- name: CLIENT_DIRECTION
+  data_type: string
+- name: MATURITY_YEAR
+  data_type: long
+  sql: YEAR(MATURITY_DATE)

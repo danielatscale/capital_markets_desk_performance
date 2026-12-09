@@ -1,0 +1,37 @@
+unique_name: Client Dimension
+object_type: dimension
+label: Client
+description: Institutional clients. Real Money = client segment Real Money (asset managers, pension funds, insurers, endowments and foundations).
+type: standard
+hierarchies:
+- unique_name: Client Hierarchy
+  label: Client
+  levels:
+  - unique_name: Client
+    secondary_attributes:
+    - unique_name: Client Segment
+      label: Client Segment
+      dataset: DIM_CLIENT
+      name_column: CLIENT_SEGMENT
+      key_columns:
+      - CLIENT_SEGMENT
+    - unique_name: Client Industry
+      label: Client Industry
+      dataset: DIM_CLIENT
+      name_column: CLIENT_INDUSTRY
+      key_columns:
+      - CLIENT_INDUSTRY
+    - unique_name: Internal Rating
+      label: Internal Rating
+      dataset: DIM_CLIENT
+      name_column: INTERNAL_RATING
+      key_columns:
+      - INTERNAL_RATING
+level_attributes:
+- unique_name: Client
+  label: Client
+  dataset: DIM_CLIENT
+  name_column: CLIENT_NAME
+  key_columns:
+  - CLIENT_ID
+  is_unique_key: true

@@ -1,0 +1,19 @@
+unique_name: Legal Entity Dimension
+object_type: dimension
+label: Legal Entity
+description: Booking legal entities, e.g. UKBD (UK Broker-Dealer).
+type: standard
+hierarchies:
+- unique_name: Legal Entity Hierarchy
+  label: Legal Entity
+  levels:
+  - unique_name: Legal Entity
+level_attributes:
+- unique_name: Legal Entity
+  label: Legal Entity
+  dataset: DIM_LEGAL_ENTITY
+  name_column: LEGAL_ENTITY_CODE
+  key_columns:
+  - LEGAL_ENTITY_ID
+  is_unique_key: true
+  description: Legal entity code, e.g. UKBD, USBD.

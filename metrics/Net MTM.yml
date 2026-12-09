@@ -1,0 +1,14 @@
+unique_name: Net MTM
+object_type: metric
+label: Net MTM
+description: 'Netting-set net MTM in USD. Daily snapshot: latest business date in the period.'
+folder: Counterparty Risk
+dataset: FACT_NETTING_SET_EXPOSURE_DAILY
+column: NET_MTM_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - Netting Set Exposure to Date
+format: $#,##0

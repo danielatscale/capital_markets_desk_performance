@@ -1,0 +1,79 @@
+tables:
+- name: DIM_INDEX
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  row_count: 5
+  row_count_source: sample
+  sample_rows: 5
+  declared_primary_key: [INDEX_ID]
+  columns:
+  - name: INDEX_ID
+    type: NUMBER
+    distinct_count: 5
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 5
+    mean: 3.0
+    sample_values: [1, 2, 3]
+    is_unique: true
+  - name: INDEX_CODE
+    type: TEXT
+    distinct_count: 5
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [MER500, MER500TR, ATLC]
+    is_unique: true
+  - name: INDEX_NAME
+    type: TEXT
+    distinct_count: 5
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Meridian 500, Meridian 500 Total Return, Atlas Composite]
+    is_unique: true
+  - name: INDEX_FAMILY
+    type: TEXT
+    distinct_count: 3
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Meridian 500, Atlas Composite, Meridian SmallCap 600]
+    is_unique: false
+  - name: RETURN_TYPE
+    type: TEXT
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Price return, Total return]
+    is_unique: false
+  - name: INDEX_DESCRIPTION
+    type: TEXT
+    distinct_count: 5
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [US large-cap equity benchmark (fictional), Meridian 500 with dividends
+        reinvested (fictional), US technology-weighted composite of all listed issues
+        on a fictional exchange]
+    is_unique: true
+  - name: CURRENCY
+    type: TEXT
+    distinct_count: 1
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [USD]
+    is_unique: false
+  - name: CONSTITUENT_COUNT
+    type: NUMBER
+    distinct_count: 3
+    distinct_count_source: sample
+    null_count: 0
+    min: 500
+    max: 3300
+    mean: 1640.0
+    sample_values: [500, 3300, 600]
+    is_unique: false
+  - name: IS_HEADLINE_LEVEL
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['TRUE', 'FALSE']
+    is_unique: false

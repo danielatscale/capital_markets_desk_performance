@@ -1,0 +1,10 @@
+unique_name: Electronic Notional
+object_type: metric
+label: Electronic Notional
+description: Notional on channels that count as electronic (platform, RFQ, algo, DMA). Voice-assisted electronic is not electronic.
+folder: Client Flow
+dataset: FACT_CLIENT_FLOW_MONTHLY
+column: ELECTRONIC_NOTIONAL_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0

@@ -1,0 +1,10 @@
+unique_name: Intraday Low
+object_type: metric
+label: Intraday Low
+description: Lowest intraday level in the period.
+folder: Market Data
+dataset: FACT_INDEX_DAILY
+column: LOW_LEVEL
+calculation_method: minimum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'

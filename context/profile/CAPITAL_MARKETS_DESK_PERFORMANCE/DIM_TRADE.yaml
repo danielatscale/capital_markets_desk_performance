@@ -1,0 +1,85 @@
+tables:
+- name: DIM_TRADE
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  sample_rows: 100
+  declared_primary_key: [TRADE_ID]
+  declared_foreign_keys:
+  - columns: [NETTING_SET_ID]
+    references:
+      table: DIM_NETTING_SET
+      columns: [NETTING_SET_ID]
+  - columns: [PRODUCT_ID]
+    references:
+      table: DIM_PRODUCT
+      columns: [PRODUCT_ID]
+  columns:
+  - name: TRADE_ID
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 100
+    mean: 50.5
+    sample_values: [1, 2, 3]
+  - name: TRADE_REF
+    type: TEXT
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [T0000001, T0000002, T0000003]
+  - name: NETTING_SET_ID
+    type: NUMBER
+    distinct_count: 4
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 4
+    mean: 2.26
+    sample_values: [1, 2, 3]
+  - name: PRODUCT_ID
+    type: NUMBER
+    distinct_count: 6
+    distinct_count_source: sample
+    null_count: 0
+    min: 3
+    max: 12
+    mean: 8.35
+    sample_values: [7, 9, 3]
+  - name: TRADE_DATE
+    type: DATE
+    distinct_count: 94
+    distinct_count_source: sample
+    null_count: 0
+    min: '2019-05-27'
+    max: '2026-11-24'
+    sample_values: ['2023-03-16', '2025-10-11', '2025-11-12']
+  - name: MATURITY_DATE
+    type: DATE
+    distinct_count: 93
+    distinct_count_source: sample
+    null_count: 0
+    min: '2026-10-09'
+    max: '2035-11-04'
+    sample_values: ['2030-03-16', '2027-10-11', '2027-11-12']
+  - name: CURRENCY_PAIR
+    type: TEXT
+    distinct_count: 6
+    distinct_count_source: sample
+    null_count: 32
+    sample_values: [EURUSD, USDCHF, USDJPY]
+  - name: NOTIONAL_USD
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: 14700000
+    max: 660900000
+    mean: 135449000.0
+    sample_values: [80100000, 100800000, 28400000]
+  - name: CLIENT_DIRECTION
+    type: TEXT
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Buy, Sell]

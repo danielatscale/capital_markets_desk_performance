@@ -1,0 +1,7 @@
+unique_name: PnL per Head vs Firm
+object_type: metric_calc
+label: PnL per Head vs Firm
+description: Region PnL per head minus firm PnL per head.
+folder: PnL and Headcount
+expression: '[Measures].[PnL per Head] - [Measures].[Firm PnL per Head]'
+format: $#,##0

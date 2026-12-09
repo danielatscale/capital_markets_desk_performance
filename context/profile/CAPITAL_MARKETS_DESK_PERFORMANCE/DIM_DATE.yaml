@@ -1,0 +1,155 @@
+tables:
+- name: DIM_DATE
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  sample_rows: 100
+  declared_primary_key: [DATE_ID]
+  columns:
+  - name: DATE_ID
+    type: DATE
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: '2019-01-01'
+    max: '2019-04-10'
+    sample_values: ['2019-01-01', '2019-01-02', '2019-01-03']
+  - name: YEAR_NUM
+    type: NUMBER
+    distinct_count: 1
+    distinct_count_source: sample
+    null_count: 0
+    min: 2019
+    max: 2019
+    mean: 2019.0
+    sample_values: [2019]
+  - name: QUARTER_NUM
+    type: NUMBER
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 2
+    mean: 1.1
+    sample_values: [1, 2]
+  - name: QUARTER_LABEL
+    type: TEXT
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [2019-Q1, 2019-Q2]
+  - name: MONTH_NUM
+    type: NUMBER
+    distinct_count: 4
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 4
+    mean: 2.2
+    sample_values: [1, 2, 3]
+  - name: MONTH_NAME
+    type: TEXT
+    distinct_count: 4
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [January, February, March]
+  - name: YEAR_MONTH
+    type: TEXT
+    distinct_count: 4
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [2019-01, 2019-02, 2019-03]
+  - name: MONTH_END_DATE
+    type: DATE
+    distinct_count: 4
+    distinct_count_source: sample
+    null_count: 0
+    min: '2019-01-31'
+    max: '2019-04-30'
+    sample_values: ['2019-01-31', '2019-02-28', '2019-03-31']
+  - name: QUARTER_END_DATE
+    type: DATE
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    min: '2019-03-31'
+    max: '2019-06-30'
+    sample_values: ['2019-03-31', '2019-06-30']
+  - name: DAY_OF_MONTH
+    type: NUMBER
+    distinct_count: 31
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 31
+    mean: 14.53
+    sample_values: [1, 2, 3]
+  - name: DAY_OF_WEEK_NUM
+    type: NUMBER
+    distinct_count: 7
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 7
+    mean: 3.97
+    sample_values: [2, 3, 4]
+  - name: DAY_NAME
+    type: TEXT
+    distinct_count: 7
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Tuesday, Wednesday, Thursday]
+  - name: IS_WEEKEND
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['FALSE', 'TRUE']
+  - name: IS_US_TRADING_DAY
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['FALSE', 'TRUE']
+  - name: US_HOLIDAY_NAME
+    type: TEXT
+    distinct_count: 3
+    distinct_count_source: sample
+    null_count: 97
+    sample_values: [New Year's Day, Martin Luther King Jr. Day, Washington's Birthday]
+  - name: IS_MONTH_END
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['FALSE', 'TRUE']
+  - name: IS_QUARTER_END
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['FALSE', 'TRUE']
+  - name: IS_LAST_TRADING_DAY_OF_MONTH
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['FALSE', 'TRUE']
+  - name: IS_LAST_TRADING_DAY_OF_QUARTER
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['FALSE', 'TRUE']
+  - name: IS_LAST_TRADING_DAY_OF_YEAR
+    type: BOOLEAN
+    distinct_count: 1
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['FALSE']
+  - name: PRIOR_US_TRADING_DAY
+    type: DATE
+    distinct_count: 68
+    distinct_count_source: sample
+    null_count: 2
+    min: '2019-01-02'
+    max: '2019-04-09'
+    sample_values: ['2019-01-02', '2019-01-03', '2019-01-04']

@@ -1,0 +1,10 @@
+unique_name: Highest Close
+object_type: metric
+label: Highest Close
+description: 'Period high: the highest close in the period (use the intraday high only when asked).'
+folder: Market Data
+dataset: FACT_INDEX_DAILY
+column: CLOSE_LEVEL
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'

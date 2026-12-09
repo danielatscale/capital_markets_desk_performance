@@ -1,0 +1,229 @@
+# data_profile.yaml — capital_markets_desk_performance
+# Auto-profiled from the generated CSVs (seed 42). Types are the Snowflake (primary) target types.
+# Index levels are point-in-time (compare closes between dates; never sum). Risk measures (MTM, RC, EAD, RWA) are daily
+# snapshots: SEMI-ADDITIVE over business_date. Headcount is a month-end balance: average over a period. PnL, notional and
+# trade counts are ADDITIVE flows.
+generated_at: "2026-12-09"
+currency: USD
+warehouse: snowflake
+as_of_date: "2026-11-30"
+last_closed_quarter: "2026-09-30"
+tables:
+  - name: dim_date
+    role: dimension
+    rows: 2922
+    grain: "one row per calendar day, 2019-01-01 to 2026-12-31"
+    columns:
+      - { name: date_id, type: DATE, nulls: 0, distinct: 2922, min: "2019-01-01", max: "2026-12-31" }
+      - { name: year_num, type: NUMBER(38,0), nulls: 0, distinct: 8, min: 2019.0, max: 2026.0 }
+      - { name: quarter_num, type: NUMBER(38,0), nulls: 0, distinct: 4, min: 1.0, max: 4.0 }
+      - { name: quarter_label, type: VARCHAR, nulls: 0, distinct: 32 }
+      - { name: month_num, type: NUMBER(38,0), nulls: 0, distinct: 12, min: 1.0, max: 12.0 }
+      - { name: month_name, type: VARCHAR, nulls: 0, distinct: 12, values: ["April", "August", "December", "February", "January", "July", "June", "March", "May", "November", "October", "September"] }
+      - { name: year_month, type: VARCHAR, nulls: 0, distinct: 96 }
+      - { name: month_end_date, type: DATE, nulls: 0, distinct: 96, min: "2019-01-31", max: "2026-12-31" }
+      - { name: quarter_end_date, type: DATE, nulls: 0, distinct: 32, min: "2019-03-31", max: "2026-12-31" }
+      - { name: day_of_month, type: NUMBER(38,0), nulls: 0, distinct: 31, min: 1.0, max: 31.0 }
+      - { name: day_of_week_num, type: NUMBER(38,0), nulls: 0, distinct: 7, min: 1.0, max: 7.0 }
+      - { name: day_name, type: VARCHAR, nulls: 0, distinct: 7, values: ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"] }
+      - { name: is_weekend, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: is_us_trading_day, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: us_holiday_name, type: VARCHAR, nulls: 2845, distinct: 11, values: ["Christmas Day", "Good Friday", "Independence Day", "Juneteenth", "Labor Day", "Martin Luther King Jr. Day", "Memorial Day", "National Day of Mourning", "New Year's Day", "Thanksgiving Day", "Washington's Birthday"] }
+      - { name: is_month_end, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: is_quarter_end, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: is_last_trading_day_of_month, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: is_last_trading_day_of_quarter, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: is_last_trading_day_of_year, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: prior_us_trading_day, type: DATE, nulls: 2, distinct: 2010, min: "2019-01-02", max: "2026-12-30" }
+  - name: dim_region
+    role: dimension
+    rows: 3
+    grain: "one row per management region"
+    columns:
+      - { name: region_id, type: NUMBER(38,0), nulls: 0, distinct: 3 }
+      - { name: region_code, type: VARCHAR, nulls: 0, distinct: 3, values: ["AMER", "APAC", "EMEA"] }
+      - { name: region_name, type: VARCHAR, nulls: 0, distinct: 3, values: ["Americas", "Asia Pacific", "EMEA"] }
+  - name: dim_metro
+    role: dimension
+    rows: 10
+    grain: "one row per metro (office location)"
+    columns:
+      - { name: metro_id, type: NUMBER(38,0), nulls: 0, distinct: 10 }
+      - { name: metro_name, type: VARCHAR, nulls: 0, distinct: 10, values: ["Frankfurt", "Hong Kong", "London", "Madrid", "New York", "Paris", "Sao Paulo", "Singapore", "Tokyo", "Toronto"] }
+      - { name: country, type: VARCHAR, nulls: 0, distinct: 10, values: ["Brazil", "Canada", "France", "Germany", "Hong Kong SAR", "Japan", "Singapore", "Spain", "United Kingdom", "United States"] }
+      - { name: region_id, type: NUMBER(38,0), nulls: 0, distinct: 3 }
+      - { name: metro_type, type: VARCHAR, nulls: 0, distinct: 2, values: ["Branch", "Regional headquarters"] }
+  - name: dim_business_line
+    role: dimension
+    rows: 3
+    grain: "one row per business line"
+    columns:
+      - { name: business_line_id, type: NUMBER(38,0), nulls: 0, distinct: 3 }
+      - { name: business_line_name, type: VARCHAR, nulls: 0, distinct: 3, values: ["Equities", "Fixed Income", "Investment Banking"] }
+      - { name: business_line_description, type: VARCHAR, nulls: 0, distinct: 3, values: ["Advisory and capital markets underwriting", "Cash equities, ETFs, equity derivatives and prime services", "Rates, credit, FX and commodities sales and trading"] }
+  - name: dim_legal_entity
+    role: dimension
+    rows: 5
+    grain: "one row per booking legal entity"
+    columns:
+      - { name: legal_entity_id, type: NUMBER(38,0), nulls: 0, distinct: 5 }
+      - { name: legal_entity_code, type: VARCHAR, nulls: 0, distinct: 5, values: ["EUIF", "JPSC", "UKBD", "USBD", "USBK"] }
+      - { name: legal_entity_name, type: VARCHAR, nulls: 0, distinct: 5, values: ["EU Investment Firm", "Japan Securities Company", "UK Broker-Dealer", "US Bank", "US Broker-Dealer"] }
+      - { name: legal_entity_type, type: VARCHAR, nulls: 0, distinct: 5, values: ["Bank", "Broker-dealer", "Investment firm", "Investment firm (broker-dealer)", "Securities company"] }
+      - { name: country, type: VARCHAR, nulls: 0, distinct: 4, values: ["Germany", "Japan", "United Kingdom", "United States"] }
+      - { name: region_id, type: NUMBER(38,0), nulls: 0, distinct: 3 }
+  - name: dim_product
+    role: dimension
+    rows: 12
+    grain: "one row per product"
+    columns:
+      - { name: product_id, type: NUMBER(38,0), nulls: 0, distinct: 12 }
+      - { name: product_code, type: VARCHAR, nulls: 0, distinct: 12, values: ["EQ_CASH", "EQ_ETF", "EQ_TRS", "FX_FWD", "FX_OPT", "FX_SPOT", "FX_SWAP", "GOVT", "HY", "IG", "IRS", "XCCY"] }
+      - { name: product_name, type: VARCHAR, nulls: 0, distinct: 12, values: ["Cash Equities", "Cross Currency Swap", "Equity Total Return Swap", "Exchange-Traded Funds", "FX Forward", "FX Option", "FX Spot", "FX Swap", "Government Bonds", "High Yield Credit", "Interest Rate Swap", "Investment Grade Credit"] }
+      - { name: asset_class, type: VARCHAR, nulls: 0, distinct: 4, values: ["Credit", "Equity", "FX", "Rates"] }
+      - { name: product_type, type: VARCHAR, nulls: 0, distinct: 2, values: ["Cash", "OTC derivative"] }
+      - { name: business_line_id, type: NUMBER(38,0), nulls: 0, distinct: 2 }
+      - { name: is_flow_product, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: is_derivative, type: BOOLEAN, nulls: 0, distinct: 2 }
+  - name: dim_channel
+    role: dimension
+    rows: 7
+    grain: "one row per execution channel"
+    columns:
+      - { name: channel_id, type: NUMBER(38,0), nulls: 0, distinct: 7 }
+      - { name: channel_code, type: VARCHAR, nulls: 0, distinct: 7, values: ["ALGO", "DMA", "MDRFQ", "SDP", "VAE", "VOICE", "XINT"] }
+      - { name: channel_name, type: VARCHAR, nulls: 0, distinct: 7, values: ["Algorithmic Execution", "Direct Market Access", "Internal Cross", "Multi-Dealer RFQ Platform", "Single-Dealer Platform", "Voice", "Voice-Assisted Electronic"] }
+      - { name: channel_group, type: VARCHAR, nulls: 0, distinct: 3, values: ["Electronic", "Internal", "Voice"] }
+      - { name: counts_as_electronic, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: counts_in_client_flow, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: channel_description, type: VARCHAR, nulls: 0, distinct: 7, values: ["Client calls or chats with a salesperson or trader, who executes and books the trade.", "Client executes on the firm's own electronic trading platform.", "Client instructs a salesperson by voice or chat; the salesperson executes on an electronic platform for the client. Booked with an electronic platform code.", "Client order worked by the firm's execution algorithms.", "Client requests quotes from several dealers on a multi-dealer platform and executes electronically.", "Client routes orders directly to exchanges through the firm's infrastructure.", "Trade between two internal books or desks of the firm; not client flow."] }
+  - name: dim_index
+    role: dimension
+    rows: 5
+    grain: "one row per index series"
+    columns:
+      - { name: index_id, type: NUMBER(38,0), nulls: 0, distinct: 5 }
+      - { name: index_code, type: VARCHAR, nulls: 0, distinct: 5, values: ["ATLC", "ATLCTR", "MER500", "MER500TR", "MER600"] }
+      - { name: index_name, type: VARCHAR, nulls: 0, distinct: 5, values: ["Atlas Composite", "Atlas Composite Total Return", "Meridian 500", "Meridian 500 Total Return", "Meridian SmallCap 600"] }
+      - { name: index_family, type: VARCHAR, nulls: 0, distinct: 3, values: ["Atlas Composite", "Meridian 500", "Meridian SmallCap 600"] }
+      - { name: return_type, type: VARCHAR, nulls: 0, distinct: 2, values: ["Price return", "Total return"] }
+      - { name: index_description, type: VARCHAR, nulls: 0, distinct: 5, values: ["Atlas Composite with dividends reinvested (fictional)", "Meridian 500 with dividends reinvested (fictional)", "US large-cap equity benchmark (fictional)", "US small-cap equity benchmark (fictional)", "US technology-weighted composite of all listed issues on a fictional exchange"] }
+      - { name: currency, type: VARCHAR, nulls: 0, distinct: 1, values: ["USD"] }
+      - { name: constituent_count, type: NUMBER(38,0), nulls: 0, distinct: 3, min: 500.0, max: 3300.0 }
+      - { name: is_headline_level, type: BOOLEAN, nulls: 0, distinct: 2 }
+  - name: dim_client
+    role: dimension
+    rows: 160
+    grain: "one row per institutional client"
+    columns:
+      - { name: client_id, type: NUMBER(38,0), nulls: 0, distinct: 160 }
+      - { name: client_code, type: VARCHAR, nulls: 0, distinct: 160 }
+      - { name: client_name, type: VARCHAR, nulls: 0, distinct: 160 }
+      - { name: client_segment, type: VARCHAR, nulls: 0, distinct: 5, values: ["Bank", "Corporate", "Hedge Fund", "Official Institution", "Real Money"] }
+      - { name: client_industry, type: VARCHAR, nulls: 0, distinct: 8, values: ["Asset Manager", "Bank", "Corporate", "Endowment & Foundation", "Hedge Fund", "Insurance", "Pension Fund", "Sovereign & Official"] }
+      - { name: domicile_country, type: VARCHAR, nulls: 0, distinct: 14 }
+      - { name: coverage_region_id, type: NUMBER(38,0), nulls: 0, distinct: 3 }
+      - { name: internal_rating, type: VARCHAR, nulls: 0, distinct: 4, values: ["A", "AA", "BB", "BBB"] }
+      - { name: onboarded_date, type: DATE, nulls: 0, distinct: 158, min: "2008-03-10", max: "2018-12-05" }
+  - name: dim_netting_set
+    role: dimension
+    rows: 222
+    grain: "one row per netting set (client x legal entity master agreement)"
+    columns:
+      - { name: netting_set_id, type: NUMBER(38,0), nulls: 0, distinct: 222 }
+      - { name: netting_set_code, type: VARCHAR, nulls: 0, distinct: 222 }
+      - { name: client_id, type: NUMBER(38,0), nulls: 0, distinct: 135 }
+      - { name: legal_entity_id, type: NUMBER(38,0), nulls: 0, distinct: 5 }
+      - { name: agreement_type, type: VARCHAR, nulls: 0, distinct: 2, values: ["ISDA with CSA (daily variation margin)", "ISDA without CSA"] }
+      - { name: is_margined, type: BOOLEAN, nulls: 0, distinct: 2 }
+      - { name: csa_threshold_usd, type: NUMBER(18,2), nulls: 86, distinct: 2, min: 0.0, max: 5000000.0, additivity: NON-ADDITIVE }
+  - name: dim_trade
+    role: dimension
+    rows: 5218
+    grain: "one row per OTC derivative trade"
+    columns:
+      - { name: trade_id, type: NUMBER(38,0), nulls: 0, distinct: 5218 }
+      - { name: trade_ref, type: VARCHAR, nulls: 0, distinct: 5218 }
+      - { name: netting_set_id, type: NUMBER(38,0), nulls: 0, distinct: 222 }
+      - { name: product_id, type: NUMBER(38,0), nulls: 0, distinct: 6 }
+      - { name: trade_date, type: DATE, nulls: 0, distinct: 1293, min: "2019-01-05", max: "2026-11-24" }
+      - { name: maturity_date, type: DATE, nulls: 0, distinct: 1557, min: "2026-10-02", max: "2036-10-20" }
+      - { name: currency_pair, type: VARCHAR, nulls: 1957, distinct: 6, values: ["AUDUSD", "EURUSD", "GBPUSD", "USDCAD", "USDCHF", "USDJPY"] }
+      - { name: notional_usd, type: NUMBER(18,2), nulls: 0, distinct: 1645, min: 2800000.0, max: 1460800000.0, additivity: ADDITIVE }
+      - { name: client_direction, type: VARCHAR, nulls: 0, distinct: 2, values: ["Buy", "Sell"] }
+  - name: fact_index_daily
+    role: fact
+    rows: 9945
+    grain: "one row per index series x US trading day, 2019-01-02 to 2026-11-30"
+    columns:
+      - { name: index_id, type: NUMBER(38,0), nulls: 0, distinct: 5 }
+      - { name: trade_date, type: DATE, nulls: 0, distinct: 1989, min: "2019-01-02", max: "2026-11-30" }
+      - { name: open_level, type: NUMBER(18,2), nulls: 0, distinct: 9900, min: 732.42, max: 32215.18, additivity: NON-ADDITIVE }
+      - { name: high_level, type: NUMBER(18,2), nulls: 0, distinct: 9901, min: 738.85, max: 32273.42, additivity: NON-ADDITIVE }
+      - { name: low_level, type: NUMBER(18,2), nulls: 0, distinct: 9910, min: 723.13, max: 31554.8, additivity: NON-ADDITIVE }
+      - { name: close_level, type: NUMBER(18,2), nulls: 0, distinct: 9891, min: 732.65, max: 31945.25, additivity: NON-ADDITIVE }
+  - name: fact_trade_exposure_daily
+    role: fact
+    rows: 192787
+    grain: "one row per live OTC trade x business day, 2026-10-01 to 2026-11-30"
+    columns:
+      - { name: business_date, type: DATE, nulls: 0, distinct: 43, min: "2026-10-01", max: "2026-11-30" }
+      - { name: trade_id, type: NUMBER(38,0), nulls: 0, distinct: 5218 }
+      - { name: netting_set_id, type: NUMBER(38,0), nulls: 0, distinct: 222 }
+      - { name: product_id, type: NUMBER(38,0), nulls: 0, distinct: 6 }
+      - { name: mtm_usd, type: NUMBER(18,2), nulls: 0, distinct: 192748, min: -43538852.13, max: 89559370.07, additivity: SEMI-ADDITIVE }
+      - { name: standalone_rc_usd, type: NUMBER(18,2), nulls: 0, distinct: 96827, min: 0.0, max: 89559370.07, additivity: SEMI-ADDITIVE }
+  - name: fact_netting_set_exposure_daily
+    role: fact
+    rows: 9546
+    grain: "one row per netting set x business day, 2026-10-01 to 2026-11-30"
+    columns:
+      - { name: business_date, type: DATE, nulls: 0, distinct: 43, min: "2026-10-01", max: "2026-11-30" }
+      - { name: netting_set_id, type: NUMBER(38,0), nulls: 0, distinct: 222 }
+      - { name: net_mtm_usd, type: NUMBER(18,2), nulls: 0, distinct: 9546, min: -84391114.82, max: 95372681.7, additivity: SEMI-ADDITIVE }
+      - { name: collateral_held_usd, type: NUMBER(18,2), nulls: 0, distinct: 4772, min: -42272628.94, max: 66125105.14, additivity: SEMI-ADDITIVE }
+      - { name: replacement_cost_usd, type: NUMBER(18,2), nulls: 0, distinct: 4777, min: 0.0, max: 95372681.7, additivity: SEMI-ADDITIVE }
+      - { name: pfe_addon_usd, type: NUMBER(18,2), nulls: 0, distinct: 9529, min: 175335.57, max: 382138388.71, additivity: SEMI-ADDITIVE }
+      - { name: ead_usd, type: NUMBER(18,2), nulls: 0, distinct: 9544, min: 509508.48, max: 550836145.97, additivity: SEMI-ADDITIVE }
+  - name: fact_client_rwa_daily
+    role: fact
+    rows: 22876
+    grain: "one row per business day x client x legal entity x risk type"
+    columns:
+      - { name: business_date, type: DATE, nulls: 0, distinct: 43, min: "2026-10-01", max: "2026-11-30" }
+      - { name: client_id, type: NUMBER(38,0), nulls: 0, distinct: 150 }
+      - { name: legal_entity_id, type: NUMBER(38,0), nulls: 0, distinct: 5 }
+      - { name: risk_type, type: VARCHAR, nulls: 0, distinct: 3, values: ["Counterparty Credit Risk", "Credit Risk - Lending", "Credit Valuation Adjustment"] }
+      - { name: rwa_usd, type: NUMBER(18,2), nulls: 0, distinct: 22872, min: 20380.34, max: 1655071411.08, additivity: SEMI-ADDITIVE }
+  - name: fact_pnl_monthly
+    role: fact
+    rows: 837
+    grain: "one row per month x region x business line, 2019-01 to 2026-09"
+    columns:
+      - { name: month_end_date, type: DATE, nulls: 0, distinct: 93, min: "2019-01-31", max: "2026-09-30" }
+      - { name: region_id, type: NUMBER(38,0), nulls: 0, distinct: 3 }
+      - { name: business_line_id, type: NUMBER(38,0), nulls: 0, distinct: 3 }
+      - { name: net_revenue_usd, type: NUMBER(18,2), nulls: 0, distinct: 837, min: 39585253.5, max: 652190454.61, additivity: ADDITIVE }
+  - name: fact_headcount_monthly
+    role: fact
+    rows: 2790
+    grain: "one row per month-end x metro x business line, 2019-01 to 2026-09"
+    columns:
+      - { name: month_end_date, type: DATE, nulls: 0, distinct: 93, min: "2019-01-31", max: "2026-09-30" }
+      - { name: metro_id, type: NUMBER(38,0), nulls: 0, distinct: 10 }
+      - { name: business_line_id, type: NUMBER(38,0), nulls: 0, distinct: 3 }
+      - { name: employee_headcount, type: NUMBER(38,0), nulls: 0, distinct: 877, min: 28.0, max: 3790.0, additivity: SEMI-ADDITIVE }
+      - { name: contractor_headcount, type: NUMBER(38,0), nulls: 0, distinct: 345, min: 3.0, max: 528.0, additivity: SEMI-ADDITIVE }
+  - name: fact_client_flow_monthly
+    role: fact
+    rows: 214632
+    grain: "one row per month x client x product x execution channel, 2020-01 to 2025-12"
+    columns:
+      - { name: month_end_date, type: DATE, nulls: 0, distinct: 72, min: "2020-01-31", max: "2025-12-31" }
+      - { name: client_id, type: NUMBER(38,0), nulls: 0, distinct: 160 }
+      - { name: product_id, type: NUMBER(38,0), nulls: 0, distinct: 8 }
+      - { name: channel_id, type: NUMBER(38,0), nulls: 0, distinct: 7 }
+      - { name: sales_region_id, type: NUMBER(38,0), nulls: 0, distinct: 3 }
+      - { name: booking_legal_entity_id, type: NUMBER(38,0), nulls: 0, distinct: 5 }
+      - { name: notional_usd, type: NUMBER(18,2), nulls: 0, distinct: 159886, min: 248000.0, max: 6223639000.0, additivity: ADDITIVE }
+      - { name: trade_count, type: NUMBER(38,0), nulls: 0, distinct: 975, min: 1.0, max: 2063.0, additivity: ADDITIVE }

@@ -1,0 +1,14 @@
+unique_name: Trade MTM
+object_type: metric
+label: Trade MTM
+description: Trade mark-to-market in USD on the business date (latest date in the period). Net within a netting set before flooring for RC.
+folder: Counterparty Risk
+dataset: FACT_TRADE_EXPOSURE_DAILY
+column: MTM_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - Trade Exposure to Date
+format: $#,##0

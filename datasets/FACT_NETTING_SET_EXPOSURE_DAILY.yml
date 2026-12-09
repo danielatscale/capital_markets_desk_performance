@@ -1,0 +1,20 @@
+unique_name: FACT_NETTING_SET_EXPOSURE_DAILY
+object_type: dataset
+label: FACT_NETTING_SET_EXPOSURE_DAILY
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: FACT_NETTING_SET_EXPOSURE_DAILY
+columns:
+  - name: BUSINESS_DATE
+    data_type: date
+  - name: NETTING_SET_ID
+    data_type: decimal
+  - name: NET_MTM_USD
+    data_type: decimal
+  - name: COLLATERAL_HELD_USD
+    data_type: decimal
+  - name: REPLACEMENT_COST_USD
+    data_type: decimal
+  - name: PFE_ADDON_USD
+    data_type: decimal
+  - name: EAD_USD
+    data_type: decimal

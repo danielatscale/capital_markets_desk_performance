@@ -1,0 +1,7 @@
+unique_name: Close vs Prior Month High
+object_type: metric_calc
+label: Close vs Prior Month High
+description: 'At Day level: close minus the previous month''s closing high, in points.'
+folder: Market Data
+expression: '[Measures].[Close Level] - [Measures].[Prior Month Highest Close]'
+format: '#,##0.00'

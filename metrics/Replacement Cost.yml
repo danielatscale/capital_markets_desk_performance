@@ -1,0 +1,14 @@
+unique_name: Replacement Cost
+object_type: metric
+label: Replacement Cost
+description: 'Replacement cost of all trades in the netting set: max(net MTM - collateral, 0) per netting set, summed. Daily snapshot: latest business date in the period.'
+folder: Counterparty Risk
+dataset: FACT_NETTING_SET_EXPOSURE_DAILY
+column: REPLACEMENT_COST_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - Netting Set Exposure to Date
+format: $#,##0

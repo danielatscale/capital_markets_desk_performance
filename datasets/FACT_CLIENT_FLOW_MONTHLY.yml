@@ -1,0 +1,33 @@
+unique_name: FACT_CLIENT_FLOW_MONTHLY
+object_type: dataset
+label: FACT_CLIENT_FLOW_MONTHLY
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+columns:
+- name: MONTH_END_DATE
+  data_type: date
+- name: CLIENT_ID
+  data_type: decimal
+- name: PRODUCT_ID
+  data_type: decimal
+- name: CHANNEL_ID
+  data_type: decimal
+- name: SALES_REGION_ID
+  data_type: decimal
+- name: BOOKING_LEGAL_ENTITY_ID
+  data_type: decimal
+- name: NOTIONAL_USD
+  data_type: decimal
+- name: TRADE_COUNT
+  data_type: decimal
+- name: CLIENT_FLOW_NOTIONAL_USD
+  data_type: decimal
+- name: ELECTRONIC_NOTIONAL_USD
+  data_type: decimal
+- name: CLIENT_FLOW_TRADE_COUNT
+  data_type: decimal
+- name: ELECTRONIC_TRADE_COUNT
+  data_type: decimal
+description: Client flow by month x client x product x channel, with the governed client-flow and electronic splits from DIM_CHANNEL (internal crosses excluded; voice-assisted electronic is not electronic).
+sql: SELECT f.*, CASE WHEN c.COUNTS_IN_CLIENT_FLOW THEN f.NOTIONAL_USD END AS CLIENT_FLOW_NOTIONAL_USD, CASE WHEN c.COUNTS_IN_CLIENT_FLOW AND c.COUNTS_AS_ELECTRONIC THEN f.NOTIONAL_USD END AS ELECTRONIC_NOTIONAL_USD,
+  CASE WHEN c.COUNTS_IN_CLIENT_FLOW THEN f.TRADE_COUNT END AS CLIENT_FLOW_TRADE_COUNT, CASE WHEN c.COUNTS_IN_CLIENT_FLOW AND c.COUNTS_AS_ELECTRONIC THEN f.TRADE_COUNT END AS ELECTRONIC_TRADE_COUNT FROM
+  SE_DEMO_LIBRARY.CAPITAL_MARKETS_DESK_PERFORMANCE.FACT_CLIENT_FLOW_MONTHLY f JOIN SE_DEMO_LIBRARY.CAPITAL_MARKETS_DESK_PERFORMANCE.DIM_CHANNEL c ON f.CHANNEL_ID = c.CHANNEL_ID

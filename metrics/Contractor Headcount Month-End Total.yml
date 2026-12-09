@@ -1,0 +1,10 @@
+unique_name: Contractor Headcount Month-End Total
+object_type: metric
+label: Contractor Headcount Month-End Total
+description: Sum of month-end contractor headcounts over the months in the period. Contractors are excluded from PnL per head.
+folder: PnL and Headcount
+dataset: FACT_HEADCOUNT_MONTHLY
+column: CONTRACTOR_HEADCOUNT
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: '#,##0'

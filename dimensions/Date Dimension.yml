@@ -1,0 +1,65 @@
+unique_name: Date Dimension
+object_type: dimension
+label: Date
+description: Calendar day 2019-01-01 to 2026-12-31 with the US exchange calendar. Trading days are IS_US_TRADING_DAY, not weekdays.
+type: time
+hierarchies:
+- unique_name: Date Hierarchy
+  label: Date
+  levels:
+  - unique_name: Year
+  - unique_name: Quarter
+  - unique_name: Month
+  - unique_name: Day
+    secondary_attributes:
+    - unique_name: US Trading Day
+      label: US Trading Day
+      dataset: DIM_DATE
+      name_column: IS_US_TRADING_DAY
+      key_columns:
+      - IS_US_TRADING_DAY
+      description: True when the US exchange is open. Use for trading-day counts.
+    - unique_name: Day Name
+      label: Day Name
+      dataset: DIM_DATE
+      name_column: DAY_NAME
+      key_columns:
+      - DAY_NAME
+      sort_column: DAY_OF_WEEK_NUM
+    - unique_name: US Holiday
+      label: US Holiday
+      dataset: DIM_DATE
+      name_column: US_HOLIDAY_NAME
+      key_columns:
+      - US_HOLIDAY_NAME
+level_attributes:
+- unique_name: Year
+  label: Year
+  dataset: DIM_DATE
+  name_column: YEAR_NUM
+  key_columns:
+  - YEAR_NUM
+  time_unit: year
+- unique_name: Quarter
+  label: Quarter
+  dataset: DIM_DATE
+  name_column: QUARTER_LABEL
+  key_columns:
+  - QUARTER_END_DATE
+  time_unit: quarter
+  description: Calendar quarter, e.g. 2026-Q3.
+- unique_name: Month
+  label: Month
+  dataset: DIM_DATE
+  name_column: YEAR_MONTH
+  key_columns:
+  - MONTH_END_DATE
+  time_unit: month
+- unique_name: Day
+  label: Day
+  dataset: DIM_DATE
+  name_column: DATE_ID
+  key_columns:
+  - DATE_ID
+  time_unit: day
+  is_unique_key: true

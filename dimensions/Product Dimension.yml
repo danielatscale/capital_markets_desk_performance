@@ -1,0 +1,34 @@
+unique_name: Product Dimension
+object_type: dimension
+label: Product
+description: Products by asset class.
+type: standard
+hierarchies:
+- unique_name: Product Hierarchy
+  label: Product
+  levels:
+  - unique_name: Asset Class
+  - unique_name: Product
+    secondary_attributes:
+    - unique_name: Product Type
+      label: Product Type
+      dataset: DIM_PRODUCT
+      name_column: PRODUCT_TYPE
+      key_columns:
+      - PRODUCT_TYPE
+      description: Cash or OTC derivative.
+level_attributes:
+- unique_name: Asset Class
+  label: Asset Class
+  dataset: DIM_PRODUCT
+  name_column: ASSET_CLASS
+  key_columns:
+  - ASSET_CLASS
+- unique_name: Product
+  label: Product
+  dataset: DIM_PRODUCT
+  name_column: PRODUCT_NAME
+  key_columns:
+  - PRODUCT_ID
+  is_unique_key: true
+  description: Product, e.g. FX Forward.

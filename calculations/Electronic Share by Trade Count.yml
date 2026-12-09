@@ -1,0 +1,7 @@
+unique_name: Electronic Share by Trade Count
+object_type: metric_calc
+label: Electronic Share by Trade Count
+description: Electronic share by trade count. Not the governed measure (governed is by notional).
+folder: Client Flow
+expression: IIF([Measures].[Client Flow Trade Count] = 0, NULL, [Measures].[Electronic Trade Count] / [Measures].[Client Flow Trade Count])
+format: 0.00%

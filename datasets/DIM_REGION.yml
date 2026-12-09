@@ -1,0 +1,12 @@
+unique_name: DIM_REGION
+object_type: dataset
+label: DIM_REGION
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: DIM_REGION
+columns:
+  - name: REGION_ID
+    data_type: decimal
+  - name: REGION_CODE
+    data_type: string
+  - name: REGION_NAME
+    data_type: string

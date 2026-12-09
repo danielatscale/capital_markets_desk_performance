@@ -1,0 +1,14 @@
+unique_name: Trade Standalone RC
+object_type: metric
+label: Trade Standalone RC
+description: Trade-level positive MTM summed. Overstates replacement cost; not the governed RC.
+folder: Counterparty Risk
+dataset: FACT_TRADE_EXPOSURE_DAILY
+column: STANDALONE_RC_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - Trade Exposure to Date
+format: $#,##0

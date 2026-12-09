@@ -1,0 +1,7 @@
+unique_name: Close vs Prior Month High %
+object_type: metric_calc
+label: Close vs Prior Month High %
+description: 'At Day level: how far the close is below (negative) the previous month''s closing high, in %.'
+folder: Market Data
+expression: IIF(IsEmpty([Measures].[Prior Month Highest Close]), NULL, [Measures].[Close Level] / [Measures].[Prior Month Highest Close] - 1)
+format: 0.00%

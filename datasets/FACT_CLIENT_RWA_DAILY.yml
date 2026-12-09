@@ -1,0 +1,16 @@
+unique_name: FACT_CLIENT_RWA_DAILY
+object_type: dataset
+label: FACT_CLIENT_RWA_DAILY
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: FACT_CLIENT_RWA_DAILY
+columns:
+  - name: BUSINESS_DATE
+    data_type: date
+  - name: CLIENT_ID
+    data_type: decimal
+  - name: LEGAL_ENTITY_ID
+    data_type: decimal
+  - name: RISK_TYPE
+    data_type: string
+  - name: RWA_USD
+    data_type: decimal

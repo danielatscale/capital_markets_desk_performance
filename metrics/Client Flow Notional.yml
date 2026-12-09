@@ -1,0 +1,10 @@
+unique_name: Client Flow Notional
+object_type: metric
+label: Client Flow Notional
+description: 'Client-flow notional in USD: internal crosses excluded.'
+folder: Client Flow
+dataset: FACT_CLIENT_FLOW_MONTHLY
+column: CLIENT_FLOW_NOTIONAL_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0

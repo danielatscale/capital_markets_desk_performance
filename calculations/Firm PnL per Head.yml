@@ -1,0 +1,7 @@
+unique_name: Firm PnL per Head
+object_type: metric_calc
+label: Firm PnL per Head
+description: 'Global (firm) PnL per head: firm PnL / firm headcount, ratio of sums, ignoring the region selection.'
+folder: PnL and Headcount
+expression: ([Measures].[PnL per Head], [Geography Dimension].[Geography Hierarchy].[All])
+format: $#,##0

@@ -1,0 +1,10 @@
+unique_name: Employee Headcount Month-End Total
+object_type: metric
+label: Employee Headcount Month-End Total
+description: Sum of month-end employee headcounts over the months in the period. Use Average Employee Headcount for a period headcount.
+folder: PnL and Headcount
+dataset: FACT_HEADCOUNT_MONTHLY
+column: EMPLOYEE_HEADCOUNT
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: '#,##0'

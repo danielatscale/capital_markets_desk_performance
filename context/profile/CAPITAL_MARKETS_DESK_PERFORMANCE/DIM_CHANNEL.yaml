@@ -1,0 +1,64 @@
+tables:
+- name: DIM_CHANNEL
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  row_count: 7
+  row_count_source: sample
+  sample_rows: 7
+  declared_primary_key: [CHANNEL_ID]
+  columns:
+  - name: CHANNEL_ID
+    type: NUMBER
+    distinct_count: 7
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 7
+    mean: 4.0
+    sample_values: [1, 2, 3]
+    is_unique: true
+  - name: CHANNEL_CODE
+    type: TEXT
+    distinct_count: 7
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [VOICE, VAE, SDP]
+    is_unique: true
+  - name: CHANNEL_NAME
+    type: TEXT
+    distinct_count: 7
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Voice, Voice-Assisted Electronic, Single-Dealer Platform]
+    is_unique: true
+  - name: CHANNEL_GROUP
+    type: TEXT
+    distinct_count: 3
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Voice, Electronic, Internal]
+    is_unique: false
+  - name: COUNTS_AS_ELECTRONIC
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['FALSE', 'TRUE']
+    is_unique: false
+  - name: COUNTS_IN_CLIENT_FLOW
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['TRUE', 'FALSE']
+    is_unique: false
+  - name: CHANNEL_DESCRIPTION
+    type: TEXT
+    distinct_count: 7
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['Client calls or chats with a salesperson or trader, who executes
+        and books the trade.', Client instructs a salesperson by voice or chat; the
+        salesperson executes on an electronic platform for the client. Booked with
+        an electronic platform code., Client executes on the firm's own electronic
+        trading platform.]
+    is_unique: true

@@ -1,0 +1,7 @@
+unique_name: Close Level WoW Change
+object_type: metric_calc
+label: Close Level WoW Change
+description: 'Week-on-week change in the close: vs the same weekday a week earlier. Day level.'
+folder: Market Data
+expression: '[Measures].[Close Level] - [Measures].[Close Level Week Ago]'
+format: '#,##0.00'

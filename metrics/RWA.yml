@@ -1,0 +1,14 @@
+unique_name: RWA
+object_type: metric
+label: RWA
+description: 'Total RWA: sum over every legal entity and risk type on one business date (latest in the period). Rank top-N on the stated date.'
+folder: Counterparty Risk
+dataset: FACT_CLIENT_RWA_DAILY
+column: RWA_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - Client RWA to Date
+format: $#,##0

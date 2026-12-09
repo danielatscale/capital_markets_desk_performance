@@ -1,0 +1,18 @@
+unique_name: FACT_TRADE_EXPOSURE_DAILY
+object_type: dataset
+label: FACT_TRADE_EXPOSURE_DAILY
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: FACT_TRADE_EXPOSURE_DAILY
+columns:
+  - name: BUSINESS_DATE
+    data_type: date
+  - name: TRADE_ID
+    data_type: decimal
+  - name: NETTING_SET_ID
+    data_type: decimal
+  - name: PRODUCT_ID
+    data_type: decimal
+  - name: MTM_USD
+    data_type: decimal
+  - name: STANDALONE_RC_USD
+    data_type: decimal

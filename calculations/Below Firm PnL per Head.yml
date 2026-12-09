@@ -1,0 +1,7 @@
+unique_name: Below Firm PnL per Head
+object_type: metric_calc
+label: Below Firm PnL per Head
+description: 1 when the region's PnL per head is below the firm's in the period, else 0. Use by quarter and count; a 6-year lookback is the 24 closed quarters 2020-Q4 to 2026-Q3.
+folder: PnL and Headcount
+expression: IIF(IsEmpty([Measures].[PnL per Head]), NULL, IIF([Measures].[PnL per Head] < [Measures].[Firm PnL per Head], 1, 0))
+format: '0'

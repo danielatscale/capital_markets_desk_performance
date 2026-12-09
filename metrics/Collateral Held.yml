@@ -1,0 +1,14 @@
+unique_name: Collateral Held
+object_type: metric
+label: Collateral Held
+description: 'Collateral held against the netting set in USD (zero for unmargined sets). Daily snapshot: latest business date in the period.'
+folder: Counterparty Risk
+dataset: FACT_NETTING_SET_EXPOSURE_DAILY
+column: COLLATERAL_HELD_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - Netting Set Exposure to Date
+format: $#,##0

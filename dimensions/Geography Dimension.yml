@@ -1,0 +1,37 @@
+unique_name: Geography Dimension
+object_type: dimension
+label: Geography
+description: Management regions and the metros (offices) that roll up to them. Headcount is by metro; PnL is by region.
+type: standard
+hierarchies:
+- unique_name: Geography Hierarchy
+  label: Geography
+  levels:
+  - unique_name: Region
+  - unique_name: Metro
+level_attributes:
+- unique_name: Region
+  label: Region
+  dataset: DIM_REGION
+  name_column: REGION_NAME
+  key_columns:
+  - REGION_ID
+  is_unique_key: true
+- unique_name: Metro
+  label: Metro
+  dataset: DIM_METRO
+  name_column: METRO_NAME
+  key_columns:
+  - METRO_ID
+  is_unique_key: true
+relationships:
+- unique_name: Metro to Region
+  from:
+    dataset: DIM_METRO
+    join_columns:
+    - REGION_ID
+    hierarchy: Geography Hierarchy
+    level: Metro
+  to:
+    level: Region
+  type: snowflake

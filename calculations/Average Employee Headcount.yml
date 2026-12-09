@@ -1,0 +1,7 @@
+unique_name: Average Employee Headcount
+object_type: metric_calc
+label: Average Employee Headcount
+description: Average of the period's month-end employee headcounts (contractors excluded).
+folder: PnL and Headcount
+expression: '[Measures].[Employee Headcount Month-End Total] / [Measures].[Headcount Months]'
+format: '#,##0.0'

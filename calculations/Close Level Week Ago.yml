@@ -1,0 +1,7 @@
+unique_name: Close Level Week Ago
+object_type: metric_calc
+label: Close Level Week Ago
+description: Close on the same weekday a week earlier. Use at Day level.
+folder: Market Data
+expression: ([Measures].[Close Level], [Date Dimension].[Date Hierarchy].CurrentMember.Lag(7))
+format: '#,##0.00'

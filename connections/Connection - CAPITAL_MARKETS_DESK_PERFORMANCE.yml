@@ -1,0 +1,6 @@
+unique_name: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+object_type: connection
+label: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+as_connection: Snowflake Partner
+database: SE_DEMO_LIBRARY
+schema: CAPITAL_MARKETS_DESK_PERFORMANCE

@@ -1,0 +1,14 @@
+unique_name: PFE Add-On
+object_type: metric
+label: PFE Add-On
+description: 'SA-CCR potential future exposure add-on (simplified). Daily snapshot: latest business date in the period.'
+folder: Counterparty Risk
+dataset: FACT_NETTING_SET_EXPOSURE_DAILY
+column: PFE_ADDON_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - Netting Set Exposure to Date
+format: $#,##0

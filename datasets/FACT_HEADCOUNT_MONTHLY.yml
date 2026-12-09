@@ -1,0 +1,16 @@
+unique_name: FACT_HEADCOUNT_MONTHLY
+object_type: dataset
+label: FACT_HEADCOUNT_MONTHLY
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: FACT_HEADCOUNT_MONTHLY
+columns:
+  - name: MONTH_END_DATE
+    data_type: date
+  - name: METRO_ID
+    data_type: decimal
+  - name: BUSINESS_LINE_ID
+    data_type: decimal
+  - name: EMPLOYEE_HEADCOUNT
+    data_type: decimal
+  - name: CONTRACTOR_HEADCOUNT
+    data_type: decimal

@@ -1,0 +1,9 @@
+unique_name: Trading Days
+object_type: metric
+label: Trading Days
+description: Number of US trading days with an index close.
+folder: Market Data
+dataset: FACT_INDEX_DAILY
+column: TRADE_DATE
+calculation_method: count distinct
+unrelated_dimensions_handling: repeat

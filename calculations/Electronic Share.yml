@@ -1,0 +1,7 @@
+unique_name: Electronic Share
+object_type: metric_calc
+label: Electronic Share
+description: 'Electronification: electronic notional / client-flow notional (internal crosses excluded). Measured on notional.'
+folder: Client Flow
+expression: IIF([Measures].[Client Flow Notional] = 0, NULL, [Measures].[Electronic Notional] / [Measures].[Client Flow Notional])
+format: 0.00%

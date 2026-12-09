@@ -1,0 +1,10 @@
+unique_name: Notional All Channels
+object_type: metric
+label: Notional All Channels
+description: Notional in USD on every channel, including internal crosses.
+folder: Client Flow
+dataset: FACT_CLIENT_FLOW_MONTHLY
+column: NOTIONAL_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: $#,##0

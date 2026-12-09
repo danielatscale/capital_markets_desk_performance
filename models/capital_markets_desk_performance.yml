@@ -1,0 +1,229 @@
+unique_name: capital_markets_desk_performance
+object_type: model
+label: Capital Markets Desk Performance
+description: Market data, counterparty risk, PnL and headcount, and client flow for institutional securities. USD. As-of 2026-11-30; last closed quarter 2026-Q3.
+relationships:
+- unique_name: Index Daily to Date
+  from:
+    dataset: FACT_INDEX_DAILY
+    join_columns:
+    - TRADE_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: Index Daily to Index
+  from:
+    dataset: FACT_INDEX_DAILY
+    join_columns:
+    - INDEX_ID
+  to:
+    dimension: Index Dimension
+    level: Index
+- unique_name: Trade Exposure to Date
+  from:
+    dataset: FACT_TRADE_EXPOSURE_DAILY
+    join_columns:
+    - BUSINESS_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: Trade Exposure to Trade
+  from:
+    dataset: FACT_TRADE_EXPOSURE_DAILY
+    join_columns:
+    - TRADE_ID
+  to:
+    dimension: Trade Dimension
+    level: Trade
+- unique_name: Trade Exposure to Netting Set
+  from:
+    dataset: FACT_TRADE_EXPOSURE_DAILY
+    join_columns:
+    - NETTING_SET_ID
+  to:
+    dimension: Netting Set Dimension
+    level: Netting Set
+- unique_name: Trade Exposure to Product
+  from:
+    dataset: FACT_TRADE_EXPOSURE_DAILY
+    join_columns:
+    - PRODUCT_ID
+  to:
+    dimension: Product Dimension
+    level: Product
+- unique_name: Netting Set Exposure to Date
+  from:
+    dataset: FACT_NETTING_SET_EXPOSURE_DAILY
+    join_columns:
+    - BUSINESS_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: Netting Set Exposure to Netting Set
+  from:
+    dataset: FACT_NETTING_SET_EXPOSURE_DAILY
+    join_columns:
+    - NETTING_SET_ID
+  to:
+    dimension: Netting Set Dimension
+    level: Netting Set
+- unique_name: Client RWA to Date
+  from:
+    dataset: FACT_CLIENT_RWA_DAILY
+    join_columns:
+    - BUSINESS_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: Client RWA to Client
+  from:
+    dataset: FACT_CLIENT_RWA_DAILY
+    join_columns:
+    - CLIENT_ID
+  to:
+    dimension: Client Dimension
+    level: Client
+- unique_name: Client RWA to Legal Entity
+  from:
+    dataset: FACT_CLIENT_RWA_DAILY
+    join_columns:
+    - LEGAL_ENTITY_ID
+  to:
+    dimension: Legal Entity Dimension
+    level: Legal Entity
+- unique_name: PnL to Date
+  from:
+    dataset: FACT_PNL_MONTHLY
+    join_columns:
+    - MONTH_END_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: PnL to Region
+  from:
+    dataset: FACT_PNL_MONTHLY
+    join_columns:
+    - REGION_ID
+  to:
+    dimension: Geography Dimension
+    level: Region
+- unique_name: PnL to Business Line
+  from:
+    dataset: FACT_PNL_MONTHLY
+    join_columns:
+    - BUSINESS_LINE_ID
+  to:
+    dimension: Business Line Dimension
+    level: Business Line
+- unique_name: Headcount to Date
+  from:
+    dataset: FACT_HEADCOUNT_MONTHLY
+    join_columns:
+    - MONTH_END_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: Headcount to Metro
+  from:
+    dataset: FACT_HEADCOUNT_MONTHLY
+    join_columns:
+    - METRO_ID
+  to:
+    dimension: Geography Dimension
+    level: Metro
+- unique_name: Headcount to Business Line
+  from:
+    dataset: FACT_HEADCOUNT_MONTHLY
+    join_columns:
+    - BUSINESS_LINE_ID
+  to:
+    dimension: Business Line Dimension
+    level: Business Line
+- unique_name: Client Flow to Date
+  from:
+    dataset: FACT_CLIENT_FLOW_MONTHLY
+    join_columns:
+    - MONTH_END_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: Client Flow to Client
+  from:
+    dataset: FACT_CLIENT_FLOW_MONTHLY
+    join_columns:
+    - CLIENT_ID
+  to:
+    dimension: Client Dimension
+    level: Client
+- unique_name: Client Flow to Product
+  from:
+    dataset: FACT_CLIENT_FLOW_MONTHLY
+    join_columns:
+    - PRODUCT_ID
+  to:
+    dimension: Product Dimension
+    level: Product
+- unique_name: Client Flow to Channel
+  from:
+    dataset: FACT_CLIENT_FLOW_MONTHLY
+    join_columns:
+    - CHANNEL_ID
+  to:
+    dimension: Channel Dimension
+    level: Channel
+- unique_name: Client Flow to Sales Region
+  from:
+    dataset: FACT_CLIENT_FLOW_MONTHLY
+    join_columns:
+    - SALES_REGION_ID
+  to:
+    dimension: Geography Dimension
+    level: Region
+  role_play: Sales {0}
+- unique_name: Client Flow to Booking Legal Entity
+  from:
+    dataset: FACT_CLIENT_FLOW_MONTHLY
+    join_columns:
+    - BOOKING_LEGAL_ENTITY_ID
+  to:
+    dimension: Legal Entity Dimension
+    level: Legal Entity
+  role_play: Booking {0}
+metrics:
+- unique_name: Close Level
+- unique_name: Highest Close
+- unique_name: Lowest Close
+- unique_name: Intraday High
+- unique_name: Intraday Low
+- unique_name: Trading Days
+- unique_name: Trade MTM
+- unique_name: Trade Standalone RC
+- unique_name: Net MTM
+- unique_name: Collateral Held
+- unique_name: Replacement Cost
+- unique_name: PFE Add-On
+- unique_name: EAD
+- unique_name: RWA
+- unique_name: Net Revenue
+- unique_name: Employee Headcount Month-End Total
+- unique_name: Contractor Headcount Month-End Total
+- unique_name: Headcount Months
+- unique_name: Notional All Channels
+- unique_name: Client Flow Notional
+- unique_name: Electronic Notional
+- unique_name: Client Flow Trade Count
+- unique_name: Electronic Trade Count
+- unique_name: Close Level Week Ago
+- unique_name: Close Level WoW Change
+- unique_name: Close Level WoW Change %
+- unique_name: Prior Month Highest Close
+- unique_name: Close vs Prior Month High %
+- unique_name: Close vs Prior Month High
+- unique_name: Replacement Cost Netted Selection
+- unique_name: Average Employee Headcount
+- unique_name: PnL per Head
+- unique_name: Firm PnL per Head
+- unique_name: PnL per Head vs Firm
+- unique_name: Below Firm PnL per Head
+- unique_name: Electronic Share
+- unique_name: Electronic Share by Trade Count

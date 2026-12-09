@@ -1,0 +1,10 @@
+unique_name: Intraday High
+object_type: metric
+label: Intraday High
+description: Highest intraday level in the period. Use only when the intraday high is asked for.
+folder: Market Data
+dataset: FACT_INDEX_DAILY
+column: HIGH_LEVEL
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: '#,##0.00'

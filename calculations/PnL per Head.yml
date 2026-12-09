@@ -1,0 +1,7 @@
+unique_name: PnL per Head
+object_type: metric_calc
+label: PnL per Head
+description: Net revenue / average month-end employee headcount. Metros roll up to regions; ratio of sums. Use by quarter.
+folder: PnL and Headcount
+expression: IIF([Measures].[Average Employee Headcount] = 0, NULL, [Measures].[Net Revenue] / [Measures].[Average Employee Headcount])
+format: $#,##0

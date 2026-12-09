@@ -1,0 +1,61 @@
+tables:
+- name: FACT_CLIENT_RWA_DAILY
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  sample_rows: 100
+  declared_primary_key: [BUSINESS_DATE, CLIENT_ID, LEGAL_ENTITY_ID, RISK_TYPE]
+  declared_foreign_keys:
+  - columns: [CLIENT_ID]
+    references:
+      table: DIM_CLIENT
+      columns: [CLIENT_ID]
+  - columns: [BUSINESS_DATE]
+    references:
+      table: DIM_DATE
+      columns: [DATE_ID]
+  - columns: [LEGAL_ENTITY_ID]
+    references:
+      table: DIM_LEGAL_ENTITY
+      columns: [LEGAL_ENTITY_ID]
+  columns:
+  - name: BUSINESS_DATE
+    type: DATE
+    distinct_count: 1
+    distinct_count_source: sample
+    null_count: 0
+    min: '2026-10-01'
+    max: '2026-10-01'
+    sample_values: ['2026-10-01']
+  - name: CLIENT_ID
+    type: NUMBER
+    distinct_count: 27
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 29
+    mean: 14.9
+    sample_values: [1, 2, 3]
+  - name: LEGAL_ENTITY_ID
+    type: NUMBER
+    distinct_count: 5
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 5
+    mean: 2.58
+    sample_values: [1, 2, 5]
+  - name: RISK_TYPE
+    type: TEXT
+    distinct_count: 3
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Counterparty Credit Risk, Credit Valuation Adjustment, Credit
+        Risk - Lending]
+  - name: RWA_USD
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: 234170.56
+    max: 1432898038.72
+    mean: 108888113.9069
+    sample_values: [34198353.34, 6839670.67, 63014448.23]
