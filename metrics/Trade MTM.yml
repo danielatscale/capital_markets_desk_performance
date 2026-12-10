@@ -1,0 +1,13 @@
+unique_name: Trade MTM
+object_type: metric
+label: Trade MTM
+description: "Mark-to-market of OTC trades in USD, a daily snapshot (last business day of the period). Trade-level positive MTM is not replacement cost; use Netted Trade Replacement Cost for a subset of trades."
+dataset: FACT_TRADE_EXPOSURE_DAILY
+column: MTM_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"
+semi_additive:
+  position: last
+  relationships:
+    - Trade Exposure to Date

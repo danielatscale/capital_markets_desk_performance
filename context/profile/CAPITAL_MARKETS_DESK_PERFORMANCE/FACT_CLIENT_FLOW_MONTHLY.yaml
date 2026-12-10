@@ -1,0 +1,102 @@
+tables:
+- name: FACT_CLIENT_FLOW_MONTHLY
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  sample_rows: 100
+  declared_primary_key: [MONTH_END_DATE, CLIENT_ID, PRODUCT_ID, CHANNEL_ID]
+  declared_foreign_keys:
+  - columns: [CHANNEL_ID]
+    references:
+      table: DIM_CHANNEL
+      columns: [CHANNEL_ID]
+  - columns: [CLIENT_ID]
+    references:
+      table: DIM_CLIENT
+      columns: [CLIENT_ID]
+  - columns: [MONTH_END_DATE]
+    references:
+      table: DIM_DATE
+      columns: [DATE_ID]
+  - columns: [BOOKING_LEGAL_ENTITY_ID]
+    references:
+      table: DIM_LEGAL_ENTITY
+      columns: [LEGAL_ENTITY_ID]
+  - columns: [PRODUCT_ID]
+    references:
+      table: DIM_PRODUCT
+      columns: [PRODUCT_ID]
+  - columns: [SALES_REGION_ID]
+    references:
+      table: DIM_REGION
+      columns: [REGION_ID]
+  columns:
+  - name: MONTH_END_DATE
+    type: DATE
+    distinct_count: 17
+    distinct_count_source: sample
+    null_count: 0
+    min: '2020-01-31'
+    max: '2021-05-31'
+    sample_values: ['2020-01-31', '2020-02-29', '2020-03-31']
+  - name: CLIENT_ID
+    type: NUMBER
+    distinct_count: 1
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 1
+    mean: 1.0
+    sample_values: [1]
+  - name: PRODUCT_ID
+    type: NUMBER
+    distinct_count: 1
+    distinct_count_source: sample
+    null_count: 0
+    min: 4
+    max: 4
+    mean: 4.0
+    sample_values: [4]
+  - name: CHANNEL_ID
+    type: NUMBER
+    distinct_count: 6
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 7
+    mean: 3.62
+    sample_values: [1, 2, 3]
+  - name: SALES_REGION_ID
+    type: NUMBER
+    distinct_count: 1
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 1
+    mean: 1.0
+    sample_values: [1]
+  - name: BOOKING_LEGAL_ENTITY_ID
+    type: NUMBER
+    distinct_count: 1
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 1
+    mean: 1.0
+    sample_values: [1]
+  - name: NOTIONAL_USD
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: 7598000
+    max: 377044000
+    mean: 127053470.0
+    sample_values: [251828000, 40953000, 183243000]
+  - name: TRADE_COUNT
+    type: NUMBER
+    distinct_count: 38
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 72
+    mean: 16.34
+    sample_values: [7, 3, 36]

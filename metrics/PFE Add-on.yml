@@ -1,0 +1,13 @@
+unique_name: PFE Add-on
+object_type: metric
+label: PFE Add-on
+description: "Potential future exposure add-on per netting set (simplified SA-CCR supervisory factors), a daily snapshot."
+dataset: FACT_NETTING_SET_EXPOSURE_DAILY
+column: PFE_ADDON_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"
+semi_additive:
+  position: last
+  relationships:
+    - Netting Set Exposure to Date

@@ -1,0 +1,43 @@
+unique_name: Product Dimension
+object_type: dimension
+label: Product
+description: Traded products by asset class (Credit, Equity, FX, Rates), for example FX Forward (FX_FWD).
+type: standard
+level_attributes:
+  - unique_name: Asset Class
+    label: Asset Class
+    dataset: DIM_PRODUCT
+    name_column: ASSET_CLASS
+    key_columns: [ASSET_CLASS]
+  - unique_name: Product
+    label: Product
+    dataset: DIM_PRODUCT
+    name_column: PRODUCT_NAME
+    key_columns: [PRODUCT_ID]
+hierarchies:
+  - unique_name: Product Hierarchy
+    label: Product
+    levels:
+      - unique_name: Asset Class
+      - unique_name: Product
+        secondary_attributes:
+          - unique_name: Product Code
+            label: Product Code
+            dataset: DIM_PRODUCT
+            name_column: PRODUCT_CODE
+            key_columns: [PRODUCT_ID]
+          - unique_name: Product Type
+            label: Product Type
+            dataset: DIM_PRODUCT
+            name_column: PRODUCT_TYPE
+            key_columns: [PRODUCT_ID]
+          - unique_name: Is Flow Product
+            label: Is Flow Product
+            dataset: DIM_PRODUCT
+            name_column: IS_FLOW_PRODUCT
+            key_columns: [PRODUCT_ID]
+          - unique_name: Is Derivative
+            label: Is Derivative
+            dataset: DIM_PRODUCT
+            name_column: IS_DERIVATIVE
+            key_columns: [PRODUCT_ID]

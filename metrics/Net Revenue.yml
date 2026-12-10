@@ -1,0 +1,9 @@
+unique_name: Net Revenue
+object_type: metric
+label: Net Revenue
+description: "Net revenue (PnL) in USD, additive over months, regions and business lines. Booked by management region."
+dataset: FACT_PNL_MONTHLY
+column: NET_REVENUE_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"

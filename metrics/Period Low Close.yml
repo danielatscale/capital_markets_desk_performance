@@ -1,0 +1,9 @@
+unique_name: Period Low Close
+object_type: metric
+label: Period Low Close
+description: "The lowest closing level in the period."
+dataset: FACT_INDEX_DAILY
+column: CLOSE_LEVEL
+calculation_method: minimum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"

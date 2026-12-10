@@ -1,0 +1,9 @@
+unique_name: Client Flow Notional
+object_type: metric
+label: Client Flow Notional
+description: "Client-flow notional in USD: every channel that counts_in_client_flow (internal crosses excluded). The denominator of Electronic Share."
+dataset: FACT_CLIENT_FLOW_MONTHLY
+column: CLIENT_FLOW_NOTIONAL_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"

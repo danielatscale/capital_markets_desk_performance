@@ -1,0 +1,20 @@
+unique_name: DIM_CHANNEL
+object_type: dataset
+label: DIM_CHANNEL
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: DIM_CHANNEL
+columns:
+  - name: CHANNEL_ID
+    data_type: decimal
+  - name: CHANNEL_CODE
+    data_type: string
+  - name: CHANNEL_NAME
+    data_type: string
+  - name: CHANNEL_GROUP
+    data_type: string
+  - name: COUNTS_AS_ELECTRONIC
+    data_type: boolean
+  - name: COUNTS_IN_CLIENT_FLOW
+    data_type: boolean
+  - name: CHANNEL_DESCRIPTION
+    data_type: string

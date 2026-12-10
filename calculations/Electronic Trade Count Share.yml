@@ -1,0 +1,6 @@
+unique_name: Electronic Trade Count Share
+object_type: metric_calc
+label: Electronic Trade Count Share
+description: "Electronic share by trade count. Not the governed electronification measure, which uses notional."
+expression: "IIF([Measures].[Client Flow Trade Count] = 0, NULL, [Measures].[Electronic Trade Count] / [Measures].[Client Flow Trade Count])"
+format: "0.00%"

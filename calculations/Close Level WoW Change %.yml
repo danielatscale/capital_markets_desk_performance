@@ -1,0 +1,6 @@
+unique_name: Close Level WoW Change %
+object_type: metric_calc
+label: Close Level WoW Change %
+description: "Week-on-week percent change in closing level versus the same weekday a week earlier. Use at the Day level."
+expression: "IIF(IsEmpty([Measures].[Close Level Week Ago]) OR [Measures].[Close Level Week Ago] = 0, NULL, [Measures].[Close Level WoW Change] / [Measures].[Close Level Week Ago])"
+format: "0.00%"

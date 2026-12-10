@@ -1,0 +1,9 @@
+unique_name: Employee Headcount Month Sum
+object_type: metric
+label: Employee Headcount Month Sum
+description: "Sum of month-end employee headcounts over the months of the period; the numerator of Average Employee Headcount. Not a headcount by itself."
+dataset: FACT_HEADCOUNT_MONTHLY
+column: EMPLOYEE_HEADCOUNT
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0"

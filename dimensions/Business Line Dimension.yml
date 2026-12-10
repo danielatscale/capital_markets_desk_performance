@@ -1,0 +1,22 @@
+unique_name: Business Line Dimension
+object_type: dimension
+label: Business Line
+description: Business lines of the institutional securities business (Equities, Fixed Income, Investment Banking).
+type: standard
+level_attributes:
+  - unique_name: Business Line
+    label: Business Line
+    dataset: DIM_BUSINESS_LINE
+    name_column: BUSINESS_LINE_NAME
+    key_columns: [BUSINESS_LINE_ID]
+hierarchies:
+  - unique_name: Business Line Hierarchy
+    label: Business Line
+    levels:
+      - unique_name: Business Line
+        secondary_attributes:
+          - unique_name: Business Line Description
+            label: Business Line Description
+            dataset: DIM_BUSINESS_LINE
+            name_column: BUSINESS_LINE_DESCRIPTION
+            key_columns: [BUSINESS_LINE_ID]

@@ -1,0 +1,13 @@
+unique_name: Close Level
+object_type: metric
+label: Close Level
+description: "Closing index level, point in time: the last close in the period (a month or quarter gives its last trading day close). Select one index series; never add across indexes."
+dataset: FACT_INDEX_DAILY
+column: CLOSE_LEVEL
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"
+semi_additive:
+  position: last
+  relationships:
+    - Index Daily to Date

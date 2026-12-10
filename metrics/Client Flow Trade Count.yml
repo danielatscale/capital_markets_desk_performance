@@ -1,0 +1,9 @@
+unique_name: Client Flow Trade Count
+object_type: metric
+label: Client Flow Trade Count
+description: "Client-flow trades (internal crosses excluded)."
+dataset: FACT_CLIENT_FLOW_MONTHLY
+column: CLIENT_FLOW_TRADE_COUNT
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0"

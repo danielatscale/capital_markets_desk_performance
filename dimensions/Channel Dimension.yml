@@ -1,0 +1,43 @@
+unique_name: Channel Dimension
+object_type: dimension
+label: Execution Channel
+description: Execution channels. Electronic means counts_as_electronic (single-dealer platform, multi-dealer RFQ, algo, DMA); voice-assisted electronic is not electronic; internal crosses are not client flow.
+type: standard
+level_attributes:
+  - unique_name: Channel Group
+    label: Channel Group
+    dataset: DIM_CHANNEL
+    name_column: CHANNEL_GROUP
+    key_columns: [CHANNEL_GROUP]
+  - unique_name: Channel
+    label: Channel
+    dataset: DIM_CHANNEL
+    name_column: CHANNEL_NAME
+    key_columns: [CHANNEL_ID]
+hierarchies:
+  - unique_name: Channel Hierarchy
+    label: Execution Channel
+    levels:
+      - unique_name: Channel Group
+      - unique_name: Channel
+        secondary_attributes:
+          - unique_name: Channel Code
+            label: Channel Code
+            dataset: DIM_CHANNEL
+            name_column: CHANNEL_CODE
+            key_columns: [CHANNEL_ID]
+          - unique_name: Counts As Electronic
+            label: Counts As Electronic
+            dataset: DIM_CHANNEL
+            name_column: COUNTS_AS_ELECTRONIC
+            key_columns: [CHANNEL_ID]
+          - unique_name: Counts In Client Flow
+            label: Counts In Client Flow
+            dataset: DIM_CHANNEL
+            name_column: COUNTS_IN_CLIENT_FLOW
+            key_columns: [CHANNEL_ID]
+          - unique_name: Channel Description
+            label: Channel Description
+            dataset: DIM_CHANNEL
+            name_column: CHANNEL_DESCRIPTION
+            key_columns: [CHANNEL_ID]

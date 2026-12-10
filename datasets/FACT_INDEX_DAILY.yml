@@ -1,0 +1,18 @@
+unique_name: FACT_INDEX_DAILY
+object_type: dataset
+label: FACT_INDEX_DAILY
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: FACT_INDEX_DAILY
+columns:
+  - name: INDEX_ID
+    data_type: decimal
+  - name: TRADE_DATE
+    data_type: date
+  - name: OPEN_LEVEL
+    data_type: decimal
+  - name: HIGH_LEVEL
+    data_type: decimal
+  - name: LOW_LEVEL
+    data_type: decimal
+  - name: CLOSE_LEVEL
+    data_type: decimal

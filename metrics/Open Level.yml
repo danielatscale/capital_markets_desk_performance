@@ -1,0 +1,13 @@
+unique_name: Open Level
+object_type: metric
+label: Open Level
+description: "Opening index level, point in time: the first trading day's open is not implied; this is the last day's open in the period."
+dataset: FACT_INDEX_DAILY
+column: OPEN_LEVEL
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"
+semi_additive:
+  position: last
+  relationships:
+    - Index Daily to Date

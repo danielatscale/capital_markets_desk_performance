@@ -1,0 +1,9 @@
+unique_name: Trade Count
+object_type: metric
+label: Trade Count
+description: "Number of trades over all channels, including internal crosses."
+dataset: FACT_CLIENT_FLOW_MONTHLY
+column: TRADE_COUNT
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0"

@@ -1,0 +1,128 @@
+unique_name: Date Dimension
+object_type: dimension
+label: Date
+description: Calendar days 2019-01-01 to 2026-12-31 with the US exchange calendar. Trading days are is_us_trading_day, not weekdays; day on day compares with the prior US trading day; week on week compares with the same weekday a week earlier.
+type: time
+level_attributes:
+  - unique_name: Year
+    label: Year
+    dataset: DIM_DATE
+    name_column: YEAR_NUM
+    key_columns: [YEAR_NUM]
+    time_unit: year
+  - unique_name: Quarter
+    label: Quarter
+    description: Calendar quarter, labelled like the quarter_label column (for example 2026-Q3).
+    dataset: DIM_DATE
+    name_column: QUARTER_LABEL
+    key_columns: [YEAR_NUM, QUARTER_NUM]
+    time_unit: quarter
+  - unique_name: Month
+    label: Month
+    dataset: DIM_DATE
+    name_column: YEAR_MONTH
+    key_columns: [YEAR_NUM, MONTH_NUM]
+    time_unit: month
+  - unique_name: Day
+    label: Day
+    description: Calendar date (date_id).
+    dataset: DIM_DATE
+    name_column: DATE_ID
+    key_columns: [DATE_ID]
+    time_unit: day
+hierarchies:
+  - unique_name: Date Hierarchy
+    label: Date
+    levels:
+      - unique_name: Year
+      - unique_name: Quarter
+        secondary_attributes:
+          - unique_name: Quarter Number
+            label: Quarter Number
+            dataset: DIM_DATE
+            name_column: QUARTER_NUM
+            key_columns: [QUARTER_NUM]
+          - unique_name: Quarter End Date
+            label: Quarter End Date
+            dataset: DIM_DATE
+            name_column: QUARTER_END_DATE
+            key_columns: [QUARTER_END_DATE]
+      - unique_name: Month
+        secondary_attributes:
+          - unique_name: Month Number
+            label: Month Number
+            dataset: DIM_DATE
+            name_column: MONTH_NUM
+            key_columns: [MONTH_NUM]
+          - unique_name: Month Name
+            label: Month Name
+            dataset: DIM_DATE
+            name_column: MONTH_NAME
+            key_columns: [MONTH_NAME]
+          - unique_name: Month End Date
+            label: Month End Date
+            dataset: DIM_DATE
+            name_column: MONTH_END_DATE
+            key_columns: [MONTH_END_DATE]
+      - unique_name: Day
+        secondary_attributes:
+          - unique_name: Day of Month
+            label: Day of Month
+            dataset: DIM_DATE
+            name_column: DAY_OF_MONTH
+            key_columns: [DATE_ID]
+          - unique_name: Day of Week Number
+            label: Day of Week Number
+            dataset: DIM_DATE
+            name_column: DAY_OF_WEEK_NUM
+            key_columns: [DATE_ID]
+          - unique_name: Day Name
+            label: Day Name
+            dataset: DIM_DATE
+            name_column: DAY_NAME
+            key_columns: [DATE_ID]
+          - unique_name: Is Weekend
+            label: Is Weekend
+            dataset: DIM_DATE
+            name_column: IS_WEEKEND
+            key_columns: [DATE_ID]
+          - unique_name: Is US Trading Day
+            label: Is US Trading Day
+            dataset: DIM_DATE
+            name_column: IS_US_TRADING_DAY
+            key_columns: [DATE_ID]
+          - unique_name: US Holiday Name
+            label: US Holiday Name
+            dataset: DIM_DATE
+            name_column: US_HOLIDAY_NAME
+            key_columns: [DATE_ID]
+          - unique_name: Is Month End
+            label: Is Month End
+            dataset: DIM_DATE
+            name_column: IS_MONTH_END
+            key_columns: [DATE_ID]
+          - unique_name: Is Quarter End
+            label: Is Quarter End
+            dataset: DIM_DATE
+            name_column: IS_QUARTER_END
+            key_columns: [DATE_ID]
+          - unique_name: Is Last Trading Day of Month
+            label: Is Last Trading Day of Month
+            dataset: DIM_DATE
+            name_column: IS_LAST_TRADING_DAY_OF_MONTH
+            key_columns: [DATE_ID]
+          - unique_name: Is Last Trading Day of Quarter
+            label: Is Last Trading Day of Quarter
+            dataset: DIM_DATE
+            name_column: IS_LAST_TRADING_DAY_OF_QUARTER
+            key_columns: [DATE_ID]
+          - unique_name: Is Last Trading Day of Year
+            label: Is Last Trading Day of Year
+            dataset: DIM_DATE
+            name_column: IS_LAST_TRADING_DAY_OF_YEAR
+            key_columns: [DATE_ID]
+          - unique_name: Prior US Trading Day
+            label: Prior US Trading Day
+            dataset: DIM_DATE
+            name_column: PRIOR_US_TRADING_DAY
+            key_columns: [DATE_ID]

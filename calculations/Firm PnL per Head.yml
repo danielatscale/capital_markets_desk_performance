@@ -1,0 +1,6 @@
+unique_name: Firm PnL per Head
+object_type: metric_calc
+label: Firm PnL per Head
+description: "Firm-wide (global) PnL per head for the same period: firm net revenue divided by firm average headcount (ratio of sums, not an average of regional ratios)."
+expression: "([Measures].[PnL per Head], [Geography Dimension].[Geography Hierarchy].[All])"
+format: "#,##0.00"

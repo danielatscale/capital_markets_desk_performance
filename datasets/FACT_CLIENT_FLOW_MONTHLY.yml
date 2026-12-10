@@ -1,0 +1,25 @@
+unique_name: FACT_CLIENT_FLOW_MONTHLY
+object_type: dataset
+label: Client Flow Monthly
+description: One row per month, client, product and execution channel, with the governed electronic and client-flow splits of notional and trade count from the channel's flags.
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+sql: >-
+  SELECT f.MONTH_END_DATE, f.CLIENT_ID, f.PRODUCT_ID, f.CHANNEL_ID, f.SALES_REGION_ID, f.BOOKING_LEGAL_ENTITY_ID, f.NOTIONAL_USD, f.TRADE_COUNT,
+  CASE WHEN c.COUNTS_IN_CLIENT_FLOW THEN f.NOTIONAL_USD ELSE 0 END AS CLIENT_FLOW_NOTIONAL_USD,
+  CASE WHEN c.COUNTS_IN_CLIENT_FLOW AND c.COUNTS_AS_ELECTRONIC THEN f.NOTIONAL_USD ELSE 0 END AS ELECTRONIC_NOTIONAL_USD,
+  CASE WHEN c.COUNTS_IN_CLIENT_FLOW THEN f.TRADE_COUNT ELSE 0 END AS CLIENT_FLOW_TRADE_COUNT,
+  CASE WHEN c.COUNTS_IN_CLIENT_FLOW AND c.COUNTS_AS_ELECTRONIC THEN f.TRADE_COUNT ELSE 0 END AS ELECTRONIC_TRADE_COUNT
+  FROM SE_DEMO_LIBRARY.CAPITAL_MARKETS_DESK_PERFORMANCE.FACT_CLIENT_FLOW_MONTHLY f JOIN SE_DEMO_LIBRARY.CAPITAL_MARKETS_DESK_PERFORMANCE.DIM_CHANNEL c ON f.CHANNEL_ID = c.CHANNEL_ID
+columns:
+  - {name: MONTH_END_DATE, data_type: date}
+  - {name: CLIENT_ID, data_type: decimal}
+  - {name: PRODUCT_ID, data_type: decimal}
+  - {name: CHANNEL_ID, data_type: decimal}
+  - {name: SALES_REGION_ID, data_type: decimal}
+  - {name: BOOKING_LEGAL_ENTITY_ID, data_type: decimal}
+  - {name: NOTIONAL_USD, data_type: decimal}
+  - {name: TRADE_COUNT, data_type: decimal}
+  - {name: CLIENT_FLOW_NOTIONAL_USD, data_type: decimal}
+  - {name: ELECTRONIC_NOTIONAL_USD, data_type: decimal}
+  - {name: CLIENT_FLOW_TRADE_COUNT, data_type: decimal}
+  - {name: ELECTRONIC_TRADE_COUNT, data_type: decimal}

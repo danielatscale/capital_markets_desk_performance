@@ -1,0 +1,33 @@
+unique_name: Legal Entity Dimension
+object_type: dimension
+label: Legal Entity
+description: Booking legal entities, named by code (EUIF, JPSC, UKBD, USBD, USBK). UKBD is the UK broker-dealer. Booking filters apply to the trades or flow, not to a client ranking. Role-played as Booking Legal Entity for client flow.
+type: standard
+level_attributes:
+  - unique_name: Legal Entity
+    label: Legal Entity
+    description: Legal entity code, for example UKBD.
+    dataset: DIM_LEGAL_ENTITY
+    name_column: LEGAL_ENTITY_CODE
+    key_columns: [LEGAL_ENTITY_ID]
+hierarchies:
+  - unique_name: Legal Entity Hierarchy
+    label: Legal Entity
+    levels:
+      - unique_name: Legal Entity
+        secondary_attributes:
+          - unique_name: Legal Entity Name
+            label: Legal Entity Name
+            dataset: DIM_LEGAL_ENTITY
+            name_column: LEGAL_ENTITY_NAME
+            key_columns: [LEGAL_ENTITY_ID]
+          - unique_name: Legal Entity Type
+            label: Legal Entity Type
+            dataset: DIM_LEGAL_ENTITY
+            name_column: LEGAL_ENTITY_TYPE
+            key_columns: [LEGAL_ENTITY_ID]
+          - unique_name: Legal Entity Country
+            label: Legal Entity Country
+            dataset: DIM_LEGAL_ENTITY
+            name_column: COUNTRY
+            key_columns: [LEGAL_ENTITY_ID]

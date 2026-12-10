@@ -1,0 +1,6 @@
+unique_name: Electronic Share
+object_type: metric_calc
+label: Electronic Share
+description: "Electronification: electronic notional divided by client-flow notional (internal crosses excluded), measured on notional, not trade count. Slice by Sales Region for the sales coverage region."
+expression: "IIF([Measures].[Client Flow Notional] = 0, NULL, [Measures].[Electronic Notional] / [Measures].[Client Flow Notional])"
+format: "0.00%"

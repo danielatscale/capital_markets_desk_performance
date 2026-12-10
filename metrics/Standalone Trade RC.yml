@@ -1,0 +1,13 @@
+unique_name: Standalone Trade RC
+object_type: metric
+label: Standalone Trade RC
+description: "Trade-level replacement cost max(MTM, 0) with no netting, a daily snapshot. Overstates RC versus netting-set RC."
+dataset: FACT_TRADE_EXPOSURE_DAILY
+column: STANDALONE_RC_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"
+semi_additive:
+  position: last
+  relationships:
+    - Trade Exposure to Date

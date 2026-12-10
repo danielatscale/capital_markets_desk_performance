@@ -1,0 +1,48 @@
+unique_name: DIM_DATE
+object_type: dataset
+label: DIM_DATE
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: DIM_DATE
+columns:
+  - name: DATE_ID
+    data_type: date
+  - name: YEAR_NUM
+    data_type: decimal
+  - name: QUARTER_NUM
+    data_type: decimal
+  - name: QUARTER_LABEL
+    data_type: string
+  - name: MONTH_NUM
+    data_type: decimal
+  - name: MONTH_NAME
+    data_type: string
+  - name: YEAR_MONTH
+    data_type: string
+  - name: MONTH_END_DATE
+    data_type: date
+  - name: QUARTER_END_DATE
+    data_type: date
+  - name: DAY_OF_MONTH
+    data_type: decimal
+  - name: DAY_OF_WEEK_NUM
+    data_type: decimal
+  - name: DAY_NAME
+    data_type: string
+  - name: IS_WEEKEND
+    data_type: boolean
+  - name: IS_US_TRADING_DAY
+    data_type: boolean
+  - name: US_HOLIDAY_NAME
+    data_type: string
+  - name: IS_MONTH_END
+    data_type: boolean
+  - name: IS_QUARTER_END
+    data_type: boolean
+  - name: IS_LAST_TRADING_DAY_OF_MONTH
+    data_type: boolean
+  - name: IS_LAST_TRADING_DAY_OF_QUARTER
+    data_type: boolean
+  - name: IS_LAST_TRADING_DAY_OF_YEAR
+    data_type: boolean
+  - name: PRIOR_US_TRADING_DAY
+    data_type: date

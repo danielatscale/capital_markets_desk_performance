@@ -1,0 +1,9 @@
+unique_name: Notional
+object_type: metric
+label: Notional
+description: "Traded notional in USD over all channels, including internal crosses."
+dataset: FACT_CLIENT_FLOW_MONTHLY
+column: NOTIONAL_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"

@@ -1,0 +1,16 @@
+unique_name: DIM_METRO
+object_type: dataset
+label: DIM_METRO
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: DIM_METRO
+columns:
+  - name: METRO_ID
+    data_type: decimal
+  - name: METRO_NAME
+    data_type: string
+  - name: COUNTRY
+    data_type: string
+  - name: REGION_ID
+    data_type: decimal
+  - name: METRO_TYPE
+    data_type: string

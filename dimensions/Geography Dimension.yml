@@ -1,0 +1,51 @@
+unique_name: Geography Dimension
+object_type: dimension
+label: Geography
+description: Management regions and the metros (office locations) that roll up to them. PnL is booked by region and headcount by metro; they meet at Region. Role-played as Sales Region for client flow (sales coverage region).
+type: standard
+level_attributes:
+  - unique_name: Region
+    label: Region
+    description: Management region (Americas, Asia Pacific, EMEA).
+    dataset: DIM_REGION
+    name_column: REGION_NAME
+    key_columns: [REGION_ID]
+  - unique_name: Metro
+    label: Metro
+    description: Office location (metro).
+    dataset: DIM_METRO
+    name_column: METRO_NAME
+    key_columns: [METRO_ID]
+hierarchies:
+  - unique_name: Geography Hierarchy
+    label: Geography
+    levels:
+      - unique_name: Region
+        secondary_attributes:
+          - unique_name: Region Code
+            label: Region Code
+            dataset: DIM_REGION
+            name_column: REGION_CODE
+            key_columns: [REGION_ID]
+      - unique_name: Metro
+        secondary_attributes:
+          - unique_name: Metro Country
+            label: Metro Country
+            dataset: DIM_METRO
+            name_column: COUNTRY
+            key_columns: [METRO_ID]
+          - unique_name: Metro Type
+            label: Metro Type
+            dataset: DIM_METRO
+            name_column: METRO_TYPE
+            key_columns: [METRO_ID]
+relationships:
+  - unique_name: Metro to Region
+    from:
+      dataset: DIM_METRO
+      join_columns: [REGION_ID]
+      hierarchy: Geography Hierarchy
+      level: Metro
+    to:
+      level: Region
+    type: snowflake

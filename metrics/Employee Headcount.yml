@@ -1,0 +1,13 @@
+unique_name: Employee Headcount
+object_type: metric
+label: Employee Headcount
+description: "Month-end employee headcount (contractors excluded), point in time: the last month-end of the period."
+dataset: FACT_HEADCOUNT_MONTHLY
+column: EMPLOYEE_HEADCOUNT
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0"
+semi_additive:
+  position: last
+  relationships:
+    - Headcount to Date

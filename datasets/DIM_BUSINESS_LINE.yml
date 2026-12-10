@@ -1,0 +1,12 @@
+unique_name: DIM_BUSINESS_LINE
+object_type: dataset
+label: DIM_BUSINESS_LINE
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: DIM_BUSINESS_LINE
+columns:
+  - name: BUSINESS_LINE_ID
+    data_type: decimal
+  - name: BUSINESS_LINE_NAME
+    data_type: string
+  - name: BUSINESS_LINE_DESCRIPTION
+    data_type: string

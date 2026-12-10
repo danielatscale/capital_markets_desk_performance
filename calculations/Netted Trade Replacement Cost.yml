@@ -1,0 +1,6 @@
+unique_name: Netted Trade Replacement Cost
+object_type: metric_calc
+label: Netted Trade Replacement Cost
+description: "Replacement cost of the selected trades: within each netting set, net the selected trades' MTM, subtract the netting set's collateral (zero when unmargined), floor at 0, then sum over netting sets. Use for RC on a subset of trades (for example by product, maturity or booking entity)."
+expression: "Sum([Netting Set Dimension].[Netting Set Hierarchy].[Netting Set].Members, IIF(IsEmpty([Measures].[Trade MTM]), 0, IIF([Measures].[Trade MTM] - [Measures].[Collateral Held] > 0, [Measures].[Trade MTM] - [Measures].[Collateral Held], 0)))"
+format: "#,##0.00"

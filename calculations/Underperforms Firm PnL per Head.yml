@@ -1,0 +1,6 @@
+unique_name: Underperforms Firm PnL per Head
+object_type: metric_calc
+label: Underperforms Firm PnL per Head
+description: "1 when the region's PnL per head is below the firm-wide PnL per head for the period, else 0. Query by Region and Quarter and sum the flag to count underperforming quarters; a 6-year lookback is the 24 closed quarters 2020-Q4 to 2026-Q3."
+expression: "IIF(IsEmpty([Measures].[PnL per Head]), NULL, IIF([Measures].[PnL per Head] < [Measures].[Firm PnL per Head], 1, 0))"
+format: "#,##0"

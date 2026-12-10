@@ -1,0 +1,77 @@
+tables:
+- name: FACT_NETTING_SET_EXPOSURE_DAILY
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  sample_rows: 100
+  declared_primary_key: [BUSINESS_DATE, NETTING_SET_ID]
+  declared_foreign_keys:
+  - columns: [BUSINESS_DATE]
+    references:
+      table: DIM_DATE
+      columns: [DATE_ID]
+  - columns: [NETTING_SET_ID]
+    references:
+      table: DIM_NETTING_SET
+      columns: [NETTING_SET_ID]
+  columns:
+  - name: BUSINESS_DATE
+    type: DATE
+    distinct_count: 43
+    distinct_count_source: sample
+    null_count: 0
+    min: '2026-10-01'
+    max: '2026-11-30'
+    sample_values: ['2026-10-01', '2026-10-02', '2026-10-05']
+  - name: NETTING_SET_ID
+    type: NUMBER
+    distinct_count: 3
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 3
+    mean: 1.71
+    sample_values: [1, 2, 3]
+  - name: NET_MTM_USD
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: -28251571.65
+    max: 42722312.4
+    mean: 2246156.2436
+    sample_values: [25764869.12, 33599486.97, 34552448.28]
+  - name: COLLATERAL_HELD_USD
+    type: NUMBER
+    distinct_count: 41
+    distinct_count_source: sample
+    null_count: 0
+    min: -8011428.94
+    max: 37722312.4
+    mean: 7483392.5604
+    sample_values: [20764869.12, 28599486.97, 29552448.28]
+  - name: REPLACEMENT_COST_USD
+    type: NUMBER
+    distinct_count: 47
+    distinct_count_source: sample
+    null_count: 0
+    min: 0
+    max: 20586051.49
+    mean: 4096023.7042
+    sample_values: [5000000, 12834617.85, 5952961.31]
+  - name: PFE_ADDON_USD
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: 69111015.94
+    max: 155173558.94
+    mean: 96146146.8559
+    sample_values: [76424650.8, 76293552.76, 75897355.95]
+  - name: EAD_USD
+    type: NUMBER
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    min: 99767987.35
+    max: 240169942.45
+    mean: 140339038.7844
+    sample_values: [113994511.12, 124779438.85, 114590444.16]

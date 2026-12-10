@@ -1,0 +1,17 @@
+unique_name: FACT_TRADE_EXPOSURE_DAILY
+object_type: dataset
+label: Trade Exposure Daily
+description: One row per live OTC trade per business day, with the client and booking legal entity of the trade's netting set.
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+sql: >-
+  SELECT f.BUSINESS_DATE, f.TRADE_ID, f.NETTING_SET_ID, f.PRODUCT_ID, n.CLIENT_ID, n.LEGAL_ENTITY_ID, f.MTM_USD, f.STANDALONE_RC_USD
+  FROM SE_DEMO_LIBRARY.CAPITAL_MARKETS_DESK_PERFORMANCE.FACT_TRADE_EXPOSURE_DAILY f JOIN SE_DEMO_LIBRARY.CAPITAL_MARKETS_DESK_PERFORMANCE.DIM_NETTING_SET n ON f.NETTING_SET_ID = n.NETTING_SET_ID
+columns:
+  - {name: BUSINESS_DATE, data_type: date}
+  - {name: TRADE_ID, data_type: decimal}
+  - {name: NETTING_SET_ID, data_type: decimal}
+  - {name: PRODUCT_ID, data_type: decimal}
+  - {name: CLIENT_ID, data_type: decimal}
+  - {name: LEGAL_ENTITY_ID, data_type: decimal}
+  - {name: MTM_USD, data_type: decimal}
+  - {name: STANDALONE_RC_USD, data_type: decimal}

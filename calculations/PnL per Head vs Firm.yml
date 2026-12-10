@@ -1,0 +1,6 @@
+unique_name: PnL per Head vs Firm
+object_type: metric_calc
+label: PnL per Head vs Firm
+description: "Region PnL per head minus the firm-wide PnL per head for the same period; negative means the region underperformed the global average."
+expression: "[Measures].[PnL per Head] - [Measures].[Firm PnL per Head]"
+format: "#,##0.00"

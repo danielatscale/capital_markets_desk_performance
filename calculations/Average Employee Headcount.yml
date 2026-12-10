@@ -1,0 +1,6 @@
+unique_name: Average Employee Headcount
+object_type: metric_calc
+label: Average Employee Headcount
+description: "Average of the period's month-end employee headcounts (contractors excluded); for a quarter, the average of its three month-ends."
+expression: "IIF([Measures].[Headcount Months] = 0, NULL, [Measures].[Employee Headcount Month Sum] / [Measures].[Headcount Months])"
+format: "#,##0.0"

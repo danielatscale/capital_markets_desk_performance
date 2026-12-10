@@ -1,0 +1,18 @@
+unique_name: FACT_NETTING_SET_EXPOSURE_DAILY
+object_type: dataset
+label: Netting Set Exposure Daily
+description: One row per netting set per business day, with the netting set's client and booking legal entity.
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+sql: >-
+  SELECT f.BUSINESS_DATE, f.NETTING_SET_ID, n.CLIENT_ID, n.LEGAL_ENTITY_ID, f.NET_MTM_USD, f.COLLATERAL_HELD_USD, f.REPLACEMENT_COST_USD, f.PFE_ADDON_USD, f.EAD_USD
+  FROM SE_DEMO_LIBRARY.CAPITAL_MARKETS_DESK_PERFORMANCE.FACT_NETTING_SET_EXPOSURE_DAILY f JOIN SE_DEMO_LIBRARY.CAPITAL_MARKETS_DESK_PERFORMANCE.DIM_NETTING_SET n ON f.NETTING_SET_ID = n.NETTING_SET_ID
+columns:
+  - {name: BUSINESS_DATE, data_type: date}
+  - {name: NETTING_SET_ID, data_type: decimal}
+  - {name: CLIENT_ID, data_type: decimal}
+  - {name: LEGAL_ENTITY_ID, data_type: decimal}
+  - {name: NET_MTM_USD, data_type: decimal}
+  - {name: COLLATERAL_HELD_USD, data_type: decimal}
+  - {name: REPLACEMENT_COST_USD, data_type: decimal}
+  - {name: PFE_ADDON_USD, data_type: decimal}
+  - {name: EAD_USD, data_type: decimal}

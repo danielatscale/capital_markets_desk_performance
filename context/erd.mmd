@@ -1,0 +1,199 @@
+%% capital_markets_desk_performance — galaxy schema: 11 dimensions across 7 facts in four subject areas
+%% (market data, counterparty risk, PnL and headcount, client flow). PnL is by region and headcount by metro: they meet
+%% only through dim_region at month grain. Keys are declared in Snowflake (unenforced) and documented elsewhere.
+erDiagram
+    dim_region ||--o{ dim_metro : "region_id"
+    dim_region ||--o{ dim_legal_entity : "region_id"
+    dim_business_line ||--o{ dim_product : "business_line_id"
+    dim_region ||--o{ dim_client : "coverage_region_id"
+    dim_client ||--o{ dim_netting_set : "client_id"
+    dim_legal_entity ||--o{ dim_netting_set : "legal_entity_id"
+    dim_netting_set ||--o{ dim_trade : "netting_set_id"
+    dim_product ||--o{ dim_trade : "product_id"
+    dim_index ||--o{ fact_index_daily : "index_id"
+    dim_date ||--o{ fact_index_daily : "trade_date"
+    dim_date ||--o{ fact_trade_exposure_daily : "business_date"
+    dim_trade ||--o{ fact_trade_exposure_daily : "trade_id"
+    dim_netting_set ||--o{ fact_trade_exposure_daily : "netting_set_id"
+    dim_product ||--o{ fact_trade_exposure_daily : "product_id"
+    dim_date ||--o{ fact_netting_set_exposure_daily : "business_date"
+    dim_netting_set ||--o{ fact_netting_set_exposure_daily : "netting_set_id"
+    dim_date ||--o{ fact_client_rwa_daily : "business_date"
+    dim_client ||--o{ fact_client_rwa_daily : "client_id"
+    dim_legal_entity ||--o{ fact_client_rwa_daily : "legal_entity_id"
+    dim_date ||--o{ fact_pnl_monthly : "month_end_date"
+    dim_region ||--o{ fact_pnl_monthly : "region_id"
+    dim_business_line ||--o{ fact_pnl_monthly : "business_line_id"
+    dim_date ||--o{ fact_headcount_monthly : "month_end_date"
+    dim_metro ||--o{ fact_headcount_monthly : "metro_id"
+    dim_business_line ||--o{ fact_headcount_monthly : "business_line_id"
+    dim_date ||--o{ fact_client_flow_monthly : "month_end_date"
+    dim_client ||--o{ fact_client_flow_monthly : "client_id"
+    dim_product ||--o{ fact_client_flow_monthly : "product_id"
+    dim_channel ||--o{ fact_client_flow_monthly : "channel_id"
+    dim_region ||--o{ fact_client_flow_monthly : "sales_region_id"
+    dim_legal_entity ||--o{ fact_client_flow_monthly : "booking_legal_entity_id"
+    dim_date {
+        date date_id PK
+        int year_num
+        int quarter_num
+        string quarter_label
+        int month_num
+        string month_name
+        string year_month
+        date month_end_date
+        date quarter_end_date
+        int day_of_month
+        int day_of_week_num
+        string day_name
+        boolean is_weekend
+        boolean is_us_trading_day
+        string us_holiday_name
+        boolean is_month_end
+        boolean is_quarter_end
+        boolean is_last_trading_day_of_month
+        boolean is_last_trading_day_of_quarter
+        boolean is_last_trading_day_of_year
+        date prior_us_trading_day
+    }
+    dim_region {
+        int region_id PK
+        string region_code
+        string region_name
+    }
+    dim_metro {
+        int metro_id PK
+        string metro_name
+        string country
+        int region_id FK
+        string metro_type
+    }
+    dim_business_line {
+        int business_line_id PK
+        string business_line_name
+        string business_line_description
+    }
+    dim_legal_entity {
+        int legal_entity_id PK
+        string legal_entity_code
+        string legal_entity_name
+        string legal_entity_type
+        string country
+        int region_id FK
+    }
+    dim_product {
+        int product_id PK
+        string product_code
+        string product_name
+        string asset_class
+        string product_type
+        int business_line_id FK
+        boolean is_flow_product
+        boolean is_derivative
+    }
+    dim_channel {
+        int channel_id PK
+        string channel_code
+        string channel_name
+        string channel_group
+        boolean counts_as_electronic
+        boolean counts_in_client_flow
+        string channel_description
+    }
+    dim_index {
+        int index_id PK
+        string index_code
+        string index_name
+        string index_family
+        string return_type
+        string index_description
+        string currency
+        int constituent_count
+        boolean is_headline_level
+    }
+    dim_client {
+        int client_id PK
+        string client_code
+        string client_name
+        string client_segment
+        string client_industry
+        string domicile_country
+        int coverage_region_id FK
+        string internal_rating
+        date onboarded_date
+    }
+    dim_netting_set {
+        int netting_set_id PK
+        string netting_set_code
+        int client_id FK
+        int legal_entity_id FK
+        string agreement_type
+        boolean is_margined
+        decimal csa_threshold_usd
+    }
+    dim_trade {
+        int trade_id PK
+        string trade_ref
+        int netting_set_id FK
+        int product_id FK
+        date trade_date
+        date maturity_date
+        string currency_pair
+        decimal notional_usd
+        string client_direction
+    }
+    fact_index_daily {
+        int index_id PK
+        date trade_date PK
+        decimal open_level
+        decimal high_level
+        decimal low_level
+        decimal close_level
+    }
+    fact_trade_exposure_daily {
+        date business_date PK
+        int trade_id PK
+        int netting_set_id FK
+        int product_id FK
+        decimal mtm_usd
+        decimal standalone_rc_usd
+    }
+    fact_netting_set_exposure_daily {
+        date business_date PK
+        int netting_set_id PK
+        decimal net_mtm_usd
+        decimal collateral_held_usd
+        decimal replacement_cost_usd
+        decimal pfe_addon_usd
+        decimal ead_usd
+    }
+    fact_client_rwa_daily {
+        date business_date PK
+        int client_id PK
+        int legal_entity_id PK
+        string risk_type PK
+        decimal rwa_usd
+    }
+    fact_pnl_monthly {
+        date month_end_date PK
+        int region_id PK
+        int business_line_id PK
+        decimal net_revenue_usd
+    }
+    fact_headcount_monthly {
+        date month_end_date PK
+        int metro_id PK
+        int business_line_id PK
+        int employee_headcount
+        int contractor_headcount
+    }
+    fact_client_flow_monthly {
+        date month_end_date PK
+        int client_id PK
+        int product_id PK
+        int channel_id PK
+        int sales_region_id FK
+        int booking_legal_entity_id FK
+        decimal notional_usd
+        int trade_count
+    }

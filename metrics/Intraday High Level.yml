@@ -1,0 +1,9 @@
+unique_name: Intraday High Level
+object_type: metric
+label: Intraday High Level
+description: "The highest intraday level in the period. Use only when the intraday high is asked for; otherwise use Period High Close."
+dataset: FACT_INDEX_DAILY
+column: HIGH_LEVEL
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"

@@ -1,0 +1,6 @@
+unique_name: capital_markets_desk_performance_catalog
+object_type: catalog
+label: capital_markets_desk_performance
+version: '1.10'
+aggressive_agg_promotion: false
+build_speculative_aggs: false

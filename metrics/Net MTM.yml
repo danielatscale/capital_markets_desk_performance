@@ -1,0 +1,13 @@
+unique_name: Net MTM
+object_type: metric
+label: Net MTM
+description: "Net mark-to-market of each netting set in USD, a daily snapshot."
+dataset: FACT_NETTING_SET_EXPOSURE_DAILY
+column: NET_MTM_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"
+semi_additive:
+  position: last
+  relationships:
+    - Netting Set Exposure to Date

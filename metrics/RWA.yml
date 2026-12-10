@@ -1,0 +1,13 @@
+unique_name: RWA
+object_type: metric
+label: RWA
+description: "Risk-weighted assets in USD, a daily snapshot. Total RWA is the sum over every legal entity and risk type on one business date; a top-N client list is fixed on the stated date."
+dataset: FACT_CLIENT_RWA_DAILY
+column: RWA_USD
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"
+semi_additive:
+  position: last
+  relationships:
+    - Client RWA to Date

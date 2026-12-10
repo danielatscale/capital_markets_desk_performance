@@ -1,0 +1,10 @@
+# The project settings that comodel and the agent read.
+inputs:
+  data_source:
+    # A folder: db profile saves one file for each table.
+    data_profile_yaml: ./context/profile/CAPITAL_MARKETS_DESK_PERFORMANCE/
+# The agent writes the SML files into this project.
+output_dir: ./
+database: SE_DEMO_LIBRARY
+schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+warehouse: Snowflake

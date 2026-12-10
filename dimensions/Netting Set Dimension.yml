@@ -1,0 +1,33 @@
+unique_name: Netting Set Dimension
+object_type: dimension
+label: Netting Set
+description: Netting sets (client x legal entity master agreements). Unmargined means ISDA without CSA (is_margined false), so no collateral.
+type: standard
+level_attributes:
+  - unique_name: Agreement Type
+    label: Agreement Type
+    dataset: DIM_NETTING_SET
+    name_column: AGREEMENT_TYPE
+    key_columns: [AGREEMENT_TYPE]
+  - unique_name: Netting Set
+    label: Netting Set
+    dataset: DIM_NETTING_SET
+    name_column: NETTING_SET_CODE
+    key_columns: [NETTING_SET_ID]
+hierarchies:
+  - unique_name: Netting Set Hierarchy
+    label: Netting Set
+    levels:
+      - unique_name: Agreement Type
+      - unique_name: Netting Set
+        secondary_attributes:
+          - unique_name: Is Margined
+            label: Is Margined
+            dataset: DIM_NETTING_SET
+            name_column: IS_MARGINED
+            key_columns: [NETTING_SET_ID]
+          - unique_name: CSA Threshold USD
+            label: CSA Threshold USD
+            dataset: DIM_NETTING_SET
+            name_column: CSA_THRESHOLD_USD
+            key_columns: [NETTING_SET_ID]

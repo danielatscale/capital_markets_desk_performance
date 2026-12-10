@@ -1,0 +1,9 @@
+unique_name: Period High Close
+object_type: metric
+label: Period High Close
+description: "Period high: the highest closing level in the period. This is what 'high' means unless the intraday high is asked for."
+dataset: FACT_INDEX_DAILY
+column: CLOSE_LEVEL
+calculation_method: maximum
+unrelated_dimensions_handling: repeat
+format: "#,##0.00"

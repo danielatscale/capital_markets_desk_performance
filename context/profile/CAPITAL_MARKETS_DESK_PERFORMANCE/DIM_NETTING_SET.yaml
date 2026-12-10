@@ -1,0 +1,72 @@
+tables:
+- name: DIM_NETTING_SET
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  row_count: 222
+  row_count_source: engine
+  sample_rows: 100
+  declared_primary_key: [NETTING_SET_ID]
+  declared_foreign_keys:
+  - columns: [CLIENT_ID]
+    references:
+      table: DIM_CLIENT
+      columns: [CLIENT_ID]
+  - columns: [LEGAL_ENTITY_ID]
+    references:
+      table: DIM_LEGAL_ENTITY
+      columns: [LEGAL_ENTITY_ID]
+  columns:
+  - name: NETTING_SET_ID
+    type: NUMBER
+    distinct_count: 221
+    distinct_count_source: engine
+    null_count: 0
+    min: 1
+    max: 100
+    mean: 50.5
+    sample_values: [1, 2, 3]
+    is_unique: false
+  - name: NETTING_SET_CODE
+    type: TEXT
+    distinct_count: 100
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [NS00001, NS00002, NS00003]
+  - name: CLIENT_ID
+    type: NUMBER
+    distinct_count: 62
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 71
+    mean: 36.13
+    sample_values: [1, 2, 3]
+  - name: LEGAL_ENTITY_ID
+    type: NUMBER
+    distinct_count: 5
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 5
+    mean: 2.35
+    sample_values: [1, 5, 2]
+  - name: AGREEMENT_TYPE
+    type: TEXT
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [ISDA with CSA (daily variation margin), ISDA without CSA]
+  - name: IS_MARGINED
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['TRUE', 'FALSE']
+  - name: CSA_THRESHOLD_USD
+    type: NUMBER
+    distinct_count: 1
+    distinct_count_source: sample
+    null_count: 56
+    min: 5000000
+    max: 5000000
+    mean: 5000000.0
+    sample_values: [5000000]

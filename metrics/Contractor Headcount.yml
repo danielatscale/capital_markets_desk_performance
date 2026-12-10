@@ -1,0 +1,13 @@
+unique_name: Contractor Headcount
+object_type: metric
+label: Contractor Headcount
+description: "Month-end contractor headcount, point in time: the last month-end of the period. Excluded from PnL per head."
+dataset: FACT_HEADCOUNT_MONTHLY
+column: CONTRACTOR_HEADCOUNT
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+format: "#,##0"
+semi_additive:
+  position: last
+  relationships:
+    - Headcount to Date

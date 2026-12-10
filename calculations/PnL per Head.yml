@@ -1,0 +1,6 @@
+unique_name: PnL per Head
+object_type: metric_calc
+label: PnL per Head
+description: "Net revenue divided by the average month-end employee headcount of the period (quarterly PnL per head at the Quarter level). Metros roll up to regions; contractors excluded. A ratio of sums: at the firm level it is firm PnL over firm headcount."
+expression: "IIF(IsEmpty([Measures].[Average Employee Headcount]) OR [Measures].[Average Employee Headcount] = 0, NULL, [Measures].[Net Revenue] / [Measures].[Average Employee Headcount])"
+format: "#,##0.00"

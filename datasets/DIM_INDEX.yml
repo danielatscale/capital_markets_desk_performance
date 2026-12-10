@@ -1,0 +1,24 @@
+unique_name: DIM_INDEX
+object_type: dataset
+label: DIM_INDEX
+connection_id: Connection - CAPITAL_MARKETS_DESK_PERFORMANCE
+table: DIM_INDEX
+columns:
+  - name: INDEX_ID
+    data_type: decimal
+  - name: INDEX_CODE
+    data_type: string
+  - name: INDEX_NAME
+    data_type: string
+  - name: INDEX_FAMILY
+    data_type: string
+  - name: RETURN_TYPE
+    data_type: string
+  - name: INDEX_DESCRIPTION
+    data_type: string
+  - name: CURRENCY
+    data_type: string
+  - name: CONSTITUENT_COUNT
+    data_type: decimal
+  - name: IS_HEADLINE_LEVEL
+    data_type: boolean

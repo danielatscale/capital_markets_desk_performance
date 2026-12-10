@@ -1,0 +1,75 @@
+tables:
+- name: DIM_PRODUCT
+  schema: CAPITAL_MARKETS_DESK_PERFORMANCE
+  row_count: 12
+  row_count_source: engine
+  sample_rows: 12
+  declared_primary_key: [PRODUCT_ID]
+  declared_foreign_keys:
+  - columns: [BUSINESS_LINE_ID]
+    references:
+      table: DIM_BUSINESS_LINE
+      columns: [BUSINESS_LINE_ID]
+  columns:
+  - name: PRODUCT_ID
+    type: NUMBER
+    distinct_count: 12
+    distinct_count_source: engine
+    null_count: 0
+    min: 1
+    max: 12
+    mean: 6.5
+    sample_values: [1, 2, 3]
+    is_unique: true
+  - name: PRODUCT_CODE
+    type: TEXT
+    distinct_count: 12
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [EQ_CASH, EQ_ETF, EQ_TRS]
+    is_unique: true
+  - name: PRODUCT_NAME
+    type: TEXT
+    distinct_count: 12
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Cash Equities, Exchange-Traded Funds, Equity Total Return Swap]
+    is_unique: true
+  - name: ASSET_CLASS
+    type: TEXT
+    distinct_count: 4
+    distinct_count_source: engine
+    null_count: 0
+    sample_values: [Equity, Rates, Credit]
+    is_unique: false
+  - name: PRODUCT_TYPE
+    type: TEXT
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: [Cash, OTC derivative]
+    is_unique: false
+  - name: BUSINESS_LINE_ID
+    type: NUMBER
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    min: 1
+    max: 2
+    mean: 1.75
+    sample_values: [1, 2]
+    is_unique: false
+  - name: IS_FLOW_PRODUCT
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['TRUE', 'FALSE']
+    is_unique: false
+  - name: IS_DERIVATIVE
+    type: BOOLEAN
+    distinct_count: 2
+    distinct_count_source: sample
+    null_count: 0
+    sample_values: ['FALSE', 'TRUE']
+    is_unique: false
